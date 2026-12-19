@@ -1,0 +1,613 @@
+Order ID,Order Date,Province,Product,Channel,Qty,Amount,Repeat Customer
+ORD-10001,2025-11-28,KwaZulu-Natal,Inverter 5kW,Reseller,1,14023.94,Yes
+ORD-10002,2026-06-04,Limpopo,Inverter 5kW,Store,1,"R14,621.21",Yes
+ORD-10003,07 May 2025,KZN,Inverter 5kW,Online,2,"R29,705.37",No
+ORD-10004,2025-02-17,,Install Service,Store,3,"R12,540.97",Y
+ORD-10005,05 Jul 2025,gauteng ,Solar Geyser,Reseller,2,"R17,348.12",Yes
+ORD-10006,30 Jul 2025,Eastern Cape,Panel 450W,Store,2,"R4,711.91",yes
+ORD-10007,12 Sep 2025,Eastern Cape,Inverter 5kW,Store,2,R 28 654.85,N
+ORD-10008,22/10/2025,GAUTENG,Install Service,Store,10,R 41 031.30,N
+ORD-10009,10/02/2025,KwaZulu-Natal,Solar Geyser,Reseller,3,25844.30,yes
+ORD-10010,24/05/2026,Eastern Cape,Install Service,Reseller,3,"R12,242.83",Yes
+ORD-10011,04/03/2025,KZN,Battery 10kWh,Reseller,2,65952.43,yes
+ORD-10012,2025-01-24,western cape,Panel 450W,Online,1,R 2 401.77,No
+ORD-10013,12/02/2026,Limpopo,Panel 450W,Store,4,"R9,492.71",No
+ORD-10014,17/03/2026,Western Cape,Install Service,Online,1,"R4,236.88",Yes
+ORD-10015,30 Jun 2025,GAUTENG,Inverter 5kW,Store,1,R 14 310.75,yes
+ORD-10016,2025-01-05,Limpopo,Inverter 5kW,Reseller,1,R 14 521.41,Yes
+ORD-10017,13 Apr 2026,KZN,Install Service,Online,1,"R4,229.54",No
+ORD-10018,2025-03-10,Gauteng,Inverter 5kW,Reseller,1,14119.48,No
+ORD-10019,14/04/2025,GAUTENG,Battery 10kWh,Reseller,2,"R59,862.27",yes
+ORD-10020,22/12/2025,Eastern Cape,Install Service,Store,1,4105.28,yes
+ORD-10021,29 Mar 2025,GAUTENG,Inverter 5kW,Reseller,1,"R14,480.15",Yes
+ORD-10022,30 Jul 2025,western cape,Install Service,Reseller,1,4360.53,Yes
+ORD-10023,25 Sep 2025,Limpopo,Install Service,Reseller,1,4125.17,yes
+ORD-10024,2025-08-17,KZN,Install Service,Reseller,3,13479.65,No
+ORD-10025,24/07/2025,Eastern Cape,Install Service,Store,1,,No
+ORD-10026,19/12/2025,gauteng ,Panel 450W,Online,3,"R7,289.43",Yes
+ORD-10027,21 Aug 2025,Gauteng,Panel 450W,Store,1,2300.17,yes
+ORD-10028,28/03/2025,GAUTENG,Solar Geyser,Store,4,35212.38,yes
+ORD-10029,2025-03-30,GAUTENG,Panel 450W,Online,1,"R2,434.86",Yes
+ORD-10030,04 Jun 2025,Eastern Cape,Install Service,Reseller,4,"R17,651.70",yes
+ORD-10031,09 Jun 2025,gauteng ,Install Service,Reseller,2,8119.26,No
+ORD-10032,21/03/2026,Limpopo,Inverter 5kW,Online,3,"R42,828.58",Y
+ORD-10033,30 Nov 2025,KwaZulu-Natal,Battery 10kWh,Store,2,"R64,903.72",Y
+ORD-10034,2026-06-14,Limpopo,Panel 450W,Reseller,3,"R7,405.66",Yes
+ORD-10035,2026-03-27,Eastern Cape,Inverter 5kW,Reseller,2,"R30,303.77",Yes
+ORD-10036,2025-03-05,Limpopo,Battery 10kWh,Online,2,R 62 900.89,No
+ORD-10037,2025-07-15,gauteng ,Battery 10kWh,Store,1,R 30 021.65,yes
+ORD-10038,02 Jun 2026,Eastern Cape,Install Service,Reseller,2,R 8 723.46,No
+ORD-10039,20/06/2026,GAUTENG,Battery 10kWh,Store,4,"R130,580.41",Yes
+ORD-10040,2026-02-06,western cape,Panel 450W,Online,1,R 2 416.82,No
+ORD-10041,10 Jan 2026,gauteng ,Inverter 5kW,Store,1,R 14 161.83,N
+ORD-10042,16/06/2025,KZN,Inverter 5kW,Online,1,R 14 617.92,yes
+ORD-10043,23/11/2025,Gauteng,Solar Geyser,Store,2,R 16 233.27,yes
+ORD-10044,2026-06-14,gauteng ,Install Service,Online,1,"R4,482.35",yes
+ORD-10045,06/10/2025,western cape,Solar Geyser,Store,4,33049.91,No
+ORD-10046,12 Jun 2026,GAUTENG,Install Service,Store,1,"R4,197.17",Yes
+ORD-10047,2025-10-03,gauteng ,Solar Geyser,Store,2,"R17,640.97",Yes
+ORD-10048,10/04/2026,,Solar Geyser,Online,1,8596.80,Yes
+ORD-10049,2026-06-24,Western Cape,Inverter 5kW,Store,4,"R61,805.13",yes
+ORD-10050,2025-07-30,western cape,Battery 10kWh,Online,1,"R31,917.15",Yes
+ORD-10051,19/01/2025,gauteng ,Install Service,Reseller,2,R 8 270.51,N
+ORD-10052,22 May 2026,Western Cape,Install Service,Online,3,R 12 680.67,yes
+ORD-10053,2025-07-23,Gauteng,Inverter 5kW,Online,1,"R14,487.77",yes
+ORD-10054,18 Mar 2026,western cape,Inverter 5kW,Reseller,1,"R14,980.14",No
+ORD-10055,28/10/2025,KwaZulu-Natal,Solar Geyser,Store,1,R 8 240.86,Y
+ORD-10056,2025-11-28,Gauteng,Inverter 5kW,Store,1,"R15,316.71",N
+ORD-10057,2025-03-27,gauteng ,Panel 450W,Store,1,"R2,413.04",Yes
+ORD-10058,28 May 2025,Western Cape,Panel 450W,Online,2,"R4,695.11",Y
+ORD-10059,2025-06-08,western cape,Install Service,Reseller,1,,Y
+ORD-10060,29/05/2025,Limpopo,Solar Geyser,Online,3,R 26 227.62,Y
+ORD-10061,01 Jun 2026,Western Cape,Install Service,Online,3,13236.31,Yes
+ORD-10062,12/02/2025,Limpopo,Inverter 5kW,Online,2,"R30,872.51",Yes
+ORD-10063,08 Sep 2025,Limpopo,Panel 450W,Online,1,"R2,363.29",Y
+ORD-10064,09 Mar 2025,Western Cape,Panel 450W,Online,1,"R2,267.71",N
+ORD-10065,2026-05-21,,Panel 450W,Reseller,1,"R2,476.63",No
+ORD-10066,21/03/2025,,Install Service,Reseller,1,4164.27,No
+ORD-10067,13 Jan 2025,Western Cape,Panel 450W,Reseller,1,2316.27,N
+ORD-10068,25 Oct 2025,Western Cape,Install Service,Store,1,4259.65,Yes
+ORD-10069,30/04/2026,western cape,Solar Geyser,Store,1,R 8 167.91,No
+ORD-10070,04/08/2025,GAUTENG,Solar Geyser,Reseller,2,R 16 453.30,Y
+ORD-10071,14/10/2025,KZN,Solar Geyser,Online,2,16614.64,No
+ORD-10072,04/01/2025,KwaZulu-Natal,Panel 450W,Store,2,4700.83,yes
+ORD-10073,2025-05-04,Western Cape,Battery 10kWh,Reseller,1,32176.45,Yes
+ORD-10074,24 Oct 2025,gauteng ,Battery 10kWh,Store,1,,N
+ORD-10075,09 Oct 2025,GAUTENG,Solar Geyser,Online,1,8145.55,yes
+ORD-10076,23/03/2026,Gauteng,Install Service,Reseller,1,4397.93,N
+ORD-10077,2025-07-28,western cape,Solar Geyser,Store,1,R 8 758.14,Yes
+ORD-10078,11 May 2025,western cape,Inverter 5kW,Store,1,"R14,481.74",No
+ORD-10079,2025-11-05,gauteng ,Panel 450W,Online,2,"R4,695.31",Y
+ORD-10080,25/05/2026,KZN,Install Service,Online,1,,Y
+ORD-10081,2025-07-17,KwaZulu-Natal,Inverter 5kW,Store,1,"R14,479.10",Y
+ORD-10082,26 Jul 2025,Western Cape,Solar Geyser,Store,2,R 16 941.12,yes
+ORD-10083,13 Dec 2025,Limpopo,Solar Geyser,Reseller,1,"R8,615.90",No
+ORD-10084,05/04/2025,western cape,Battery 10kWh,Online,4,123872.45,No
+ORD-10085,03 Feb 2025,Eastern Cape,Panel 450W,Online,2,R 4 945.87,Yes
+ORD-10086,2026-02-05,Western Cape,Install Service,Online,3,"R13,462.53",No
+ORD-10087,19/06/2026,gauteng ,Solar Geyser,Reseller,4,34994.36,Yes
+ORD-10088,02/01/2025,GAUTENG,Inverter 5kW,Reseller,1,15374.88,yes
+ORD-10089,25 Jun 2026,,Panel 450W,Online,2,"R4,554.24",N
+ORD-10090,25/09/2025,western cape,Inverter 5kW,Store,3,R 41 852.66,No
+ORD-10091,02 May 2026,western cape,Install Service,Online,1,,Yes
+ORD-10092,2025-07-18,KZN,Panel 450W,Store,4,"R9,643.31",No
+ORD-10093,20/05/2026,Western Cape,Solar Geyser,Online,2,"R17,491.05",yes
+ORD-10094,2026-06-01,Western Cape,Solar Geyser,Store,1,"R8,971.88",No
+ORD-10095,2025-09-29,Eastern Cape,Battery 10kWh,Store,1,31756.91,Yes
+ORD-10096,30/05/2025,Gauteng,Panel 450W,Reseller,1,R 2 255.00,Yes
+ORD-10097,2025-07-08,gauteng ,Panel 450W,Online,1,"R2,427.04",yes
+ORD-10098,15/07/2025,KZN,Inverter 5kW,Store,2,R 29 524.97,yes
+ORD-10099,30/03/2026,gauteng ,Inverter 5kW,Reseller,1,"R14,070.37",No
+ORD-10100,2026-01-25,Gauteng,Battery 10kWh,Reseller,3,92153.33,N
+ORD-10101,20 Jul 2025,Eastern Cape,Battery 10kWh,Online,2,"R62,344.00",N
+ORD-10102,2025-09-11,western cape,Panel 450W,Online,1,"R2,257.81",Yes
+ORD-10103,14/12/2025,KwaZulu-Natal,Battery 10kWh,Store,1,32859.38,yes
+ORD-10104,2025-01-04,Western Cape,Install Service,Online,4,17341.16,N
+ORD-10105,2026-04-22,Eastern Cape,Panel 450W,Online,3,7432.18,Yes
+ORD-10106,07/11/2025,,Inverter 5kW,Online,2,"R28,914.31",Y
+ORD-10107,2025-07-22,Eastern Cape,Panel 450W,Reseller,3,"R6,932.71",Y
+ORD-10108,30/11/2025,,Inverter 5kW,Online,10,,No
+ORD-10109,2025-04-09,GAUTENG,Panel 450W,Store,1,R 2 426.47,N
+ORD-10110,29/08/2025,western cape,Install Service,Store,3,"R13,046.97",Y
+ORD-10111,2025-10-02,Western Cape,Battery 10kWh,Online,1,R 30 558.18,No
+ORD-10112,2025-10-16,Limpopo,Install Service,Reseller,1,"R4,079.16",No
+ORD-10113,2025-04-13,Eastern Cape,Panel 450W,Store,10,R 22 746.73,Yes
+ORD-10114,28 Oct 2025,Western Cape,Inverter 5kW,Online,1,,yes
+ORD-10115,2026-06-09,gauteng ,Inverter 5kW,Reseller,1,14351.99,Y
+ORD-10116,25/12/2025,Gauteng,Inverter 5kW,Reseller,1,"R14,476.09",No
+ORD-10117,2025-01-12,Western Cape,Battery 10kWh,Online,1,30926.03,N
+ORD-10118,2026-05-11,Limpopo,Solar Geyser,Online,1,8815.28,No
+ORD-10119,2026-02-12,western cape,Battery 10kWh,Reseller,1,"R30,633.97",Y
+ORD-10120,01/01/2026,Western Cape,Panel 450W,Store,1,,N
+ORD-10121,2025-07-28,KZN,Solar Geyser,Reseller,1,"R8,239.99",yes
+ORD-10122,17/04/2026,gauteng ,Inverter 5kW,Reseller,1,"R14,029.22",Y
+ORD-10123,2026-01-15,gauteng ,Install Service,Online,1,"R4,206.58",N
+ORD-10124,18/05/2026,KwaZulu-Natal,Inverter 5kW,Online,1,"R15,246.82",Y
+ORD-10125,2026-02-02,Western Cape,Solar Geyser,Reseller,4,34629.39,N
+ORD-10126,20 Jul 2025,GAUTENG,Panel 450W,Store,1,"R2,303.61",yes
+ORD-10127,2025-05-07,Limpopo,Inverter 5kW,Reseller,1,15072.60,Yes
+ORD-10128,28/11/2025,KZN,Solar Geyser,Store,1,8509.21,Y
+ORD-10129,2025-09-13,Gauteng,Panel 450W,Online,1,R 2 340.93,Y
+ORD-10130,17/05/2026,GAUTENG,Panel 450W,Store,1,2439.91,N
+ORD-10131,20/04/2025,Limpopo,Solar Geyser,Reseller,1,"R8,486.60",Yes
+ORD-10132,11 Feb 2025,gauteng ,Inverter 5kW,Online,1,15085.92,Y
+ORD-10133,22 Jan 2026,gauteng ,Inverter 5kW,Online,1,14051.98,No
+ORD-10134,19 May 2026,Western Cape,Battery 10kWh,Online,10,"R327,219.44",yes
+ORD-10135,16/09/2025,GAUTENG,Inverter 5kW,Store,1,14900.01,Y
+ORD-10136,07/05/2026,Gauteng,Inverter 5kW,Online,2,"R29,807.26",No
+ORD-10137,18/02/2026,GAUTENG,Inverter 5kW,Store,2,"R28,760.56",Yes
+ORD-10138,19 Feb 2025,gauteng ,Battery 10kWh,Store,10,R 311 940.82,Y
+ORD-10139,08/02/2026,KwaZulu-Natal,Battery 10kWh,Online,1,R 32 967.65,N
+ORD-10140,24 Aug 2025,western cape,Inverter 5kW,Store,2,"R30,867.75",Y
+ORD-10141,17 Nov 2025,KZN,Solar Geyser,Store,2,"R16,597.10",Y
+ORD-10142,2026-01-08,Gauteng,Solar Geyser,Online,1,8303.61,Y
+ORD-10143,30 Dec 2025,western cape,Battery 10kWh,Reseller,1,"R30,877.66",No
+ORD-10144,2025-07-29,GAUTENG,Battery 10kWh,Store,2,"R62,532.46",Yes
+ORD-10145,07/03/2025,Gauteng,Inverter 5kW,Online,4,R 60 645.46,Y
+ORD-10146,25 Dec 2025,Eastern Cape,Install Service,Online,2,8499.38,No
+ORD-10147,2025-01-01,Gauteng,Solar Geyser,Online,1,"R8,121.80",Yes
+ORD-10148,21 Jul 2025,KZN,Inverter 5kW,Reseller,1,14752.35,No
+ORD-10149,05 Jun 2026,Eastern Cape,Battery 10kWh,Reseller,1,,Y
+ORD-10150,07 Jan 2025,Eastern Cape,Panel 450W,Online,3,R 7 305.97,No
+ORD-10151,18 Apr 2025,western cape,Battery 10kWh,Reseller,1,"R29,827.19",Yes
+ORD-10152,30/09/2025,western cape,Install Service,Reseller,2,8717.16,No
+ORD-10153,29 Mar 2025,Western Cape,Install Service,Online,1,"R4,167.17",yes
+ORD-10154,16 Jul 2025,Limpopo,Panel 450W,Store,1,2308.87,N
+ORD-10155,07/01/2025,Western Cape,Solar Geyser,Store,1,R 8 751.19,Y
+ORD-10156,2025-03-21,,Install Service,Online,4,"R16,460.27",yes
+ORD-10157,2025-05-26,gauteng ,Solar Geyser,Reseller,1,8223.65,Yes
+ORD-10158,09 Mar 2025,gauteng ,Install Service,Reseller,3,,N
+ORD-10159,20 Apr 2025,gauteng ,Inverter 5kW,Reseller,1,"R14,122.64",yes
+ORD-10160,04/05/2026,KwaZulu-Natal,Solar Geyser,Store,1,8811.79,N
+ORD-10161,25/09/2025,KwaZulu-Natal,Solar Geyser,Reseller,1,"R8,936.09",Y
+ORD-10162,03/05/2026,Limpopo,Battery 10kWh,Online,2,R 59 602.67,yes
+ORD-10163,2026-04-26,,Solar Geyser,Store,2,16587.99,No
+ORD-10164,2026-03-23,Gauteng,Solar Geyser,Store,2,16717.14,N
+ORD-10165,08 Apr 2025,KwaZulu-Natal,Panel 450W,Reseller,2,,yes
+ORD-10166,2025-06-12,gauteng ,Battery 10kWh,Reseller,3,"R98,386.08",Yes
+ORD-10167,18/05/2026,KZN,Install Service,Reseller,3,"R12,997.71",Yes
+ORD-10168,09 Mar 2026,Limpopo,Solar Geyser,Online,1,R 8 371.90,N
+ORD-10169,28 Aug 2025,Gauteng,Panel 450W,Store,1,2397.56,Y
+ORD-10170,01 Dec 2025,KwaZulu-Natal,Install Service,Online,1,4429.40,N
+ORD-10171,26 Mar 2026,Western Cape,Battery 10kWh,Reseller,2,R 60 230.15,No
+ORD-10172,01 Oct 2025,GAUTENG,Battery 10kWh,Online,3,97279.64,yes
+ORD-10173,19 Jun 2026,gauteng ,Battery 10kWh,Online,1,"R30,781.71",Yes
+ORD-10174,20/07/2025,KZN,Panel 450W,Store,1,"R2,286.16",No
+ORD-10175,2025-04-22,KZN,Solar Geyser,Store,1,R 8 895.73,No
+ORD-10176,28/05/2026,Gauteng,Battery 10kWh,Reseller,1,30167.07,No
+ORD-10177,17 Mar 2026,,Install Service,Online,2,8682.48,No
+ORD-10178,08/05/2025,Western Cape,Panel 450W,Store,1,2314.03,No
+ORD-10179,14 Sep 2025,GAUTENG,Panel 450W,Reseller,1,2254.01,yes
+ORD-10180,11/01/2025,Limpopo,Panel 450W,Online,3,"R7,428.17",No
+ORD-10181,2025-07-24,Eastern Cape,Install Service,Reseller,1,R 4 431.22,Yes
+ORD-10182,14 Jan 2026,GAUTENG,Install Service,Store,1,R 4 383.95,Y
+ORD-10183,06/05/2025,Gauteng,Install Service,Online,1,"R4,075.48",Yes
+ORD-10184,2026-03-05,Western Cape,Panel 450W,Store,2,R 4 835.51,N
+ORD-10185,2026-06-24,GAUTENG,Inverter 5kW,Online,10,R 154 383.24,No
+ORD-10186,26 Apr 2026,KZN,Install Service,Store,2,"R8,833.18",yes
+ORD-10187,09/05/2025,western cape,Panel 450W,Store,1,"R2,461.68",No
+ORD-10188,09 May 2026,western cape,Solar Geyser,Store,3,"R26,454.13",N
+ORD-10189,2026-05-12,western cape,Panel 450W,Store,2,4540.89,Yes
+ORD-10190,29/03/2025,,Install Service,Online,4,"R17,611.27",Yes
+ORD-10191,2025-08-03,Western Cape,Solar Geyser,Online,2,"R16,648.20",N
+ORD-10192,21 Dec 2025,,Inverter 5kW,Online,1,R 14 572.91,Y
+ORD-10193,01/11/2025,gauteng ,Inverter 5kW,Reseller,1,"R14,279.38",Yes
+ORD-10194,2025-09-28,Eastern Cape,Panel 450W,Store,1,R 2 283.92,No
+ORD-10195,2026-05-19,GAUTENG,Inverter 5kW,Store,1,14785.34,N
+ORD-10196,25 May 2026,gauteng ,Battery 10kWh,Online,3,R 92 809.27,yes
+ORD-10197,30/01/2025,gauteng ,Solar Geyser,Reseller,2,17426.72,N
+ORD-10198,12/05/2026,gauteng ,Inverter 5kW,Reseller,1,15062.21,yes
+ORD-10199,16/12/2025,KZN,Panel 450W,Store,3,7162.73,N
+ORD-10200,15/09/2025,KZN,Install Service,Store,1,"R4,180.12",Y
+ORD-10201,2025-10-06,KwaZulu-Natal,Install Service,Online,1,R 4 141.59,yes
+ORD-10202,2025-11-03,KZN,Inverter 5kW,Reseller,2,29866.02,Y
+ORD-10203,2026-02-20,Western Cape,Install Service,Store,2,"R8,458.63",Y
+ORD-10204,03 Mar 2025,,Install Service,Reseller,4,17301.13,Yes
+ORD-10205,2025-08-06,GAUTENG,Solar Geyser,Online,2,17022.29,N
+ORD-10206,14 Apr 2025,western cape,Solar Geyser,Store,1,8839.37,No
+ORD-10207,2026-03-08,Eastern Cape,Solar Geyser,Reseller,1,8486.66,Y
+ORD-10208,10/02/2025,Eastern Cape,Solar Geyser,Online,3,25434.07,Yes
+ORD-10209,01/02/2026,KZN,Install Service,Reseller,2,,Yes
+ORD-10210,2025-03-26,Gauteng,Panel 450W,Reseller,1,"R2,287.03",Yes
+ORD-10211,01 Apr 2025,,Inverter 5kW,Online,3,"R42,446.96",N
+ORD-10212,2025-07-11,gauteng ,Solar Geyser,Store,1,8771.54,Y
+ORD-10213,2026-05-26,Gauteng,Panel 450W,Online,2,4943.03,Yes
+ORD-10214,2025-01-16,Eastern Cape,Install Service,Reseller,1,4189.98,Yes
+ORD-10215,2025-11-20,GAUTENG,Battery 10kWh,Online,4,R 128 402.63,yes
+ORD-10216,17/06/2025,,Panel 450W,Store,1,R 2 443.55,yes
+ORD-10217,14 Oct 2025,KwaZulu-Natal,Solar Geyser,Reseller,2,17369.77,Yes
+ORD-10218,2025-06-04,KZN,Install Service,Store,3,,N
+ORD-10219,28/08/2025,GAUTENG,Panel 450W,Reseller,1,"R2,249.52",Yes
+ORD-10220,23/10/2025,Limpopo,Inverter 5kW,Reseller,3,R 45 879.54,N
+ORD-10221,2025-12-22,Western Cape,Install Service,Store,1,4299.15,Y
+ORD-10222,2025-02-28,KZN,Panel 450W,Store,1,"R2,300.73",Y
+ORD-10223,31 Mar 2025,Limpopo,Install Service,Store,3,"R13,192.42",Y
+ORD-10224,2025-11-25,GAUTENG,Panel 450W,Reseller,2,"R4,599.09",yes
+ORD-10225,2026-01-07,Western Cape,Install Service,Online,2,R 8 462.24,N
+ORD-10226,19/01/2026,,Solar Geyser,Online,1,"R8,516.14",yes
+ORD-10227,15 Oct 2025,Eastern Cape,Install Service,Reseller,2,"R8,184.68",Y
+ORD-10228,07/08/2025,,Battery 10kWh,Reseller,4,"R122,489.97",No
+ORD-10229,2025-09-18,Gauteng,Solar Geyser,Online,1,"R8,994.15",Y
+ORD-10230,14 Jan 2026,KZN,Panel 450W,Online,1,2460.42,Yes
+ORD-10231,21 Sep 2025,Limpopo,Battery 10kWh,Store,2,,No
+ORD-10232,2026-04-05,Gauteng,Inverter 5kW,Store,1,14313.53,yes
+ORD-10233,02 Mar 2025,Eastern Cape,Install Service,Online,4,"R17,706.99",Yes
+ORD-10234,29/05/2025,,Battery 10kWh,Reseller,3,98396.89,N
+ORD-10235,18/04/2025,KZN,Panel 450W,Online,1,"R2,313.33",N
+ORD-10236,2025-09-02,Gauteng,Inverter 5kW,Online,4,R 61 327.50,No
+ORD-10237,21/03/2025,gauteng ,Install Service,Store,3,"R13,349.76",Yes
+ORD-10238,2025-03-18,KwaZulu-Natal,Panel 450W,Online,10,"R23,297.09",yes
+ORD-10239,15/08/2025,GAUTENG,Solar Geyser,Store,1,8505.29,N
+ORD-10240,26/02/2026,GAUTENG,Inverter 5kW,Store,1,14369.29,N
+ORD-10241,22 Apr 2025,Gauteng,Battery 10kWh,Reseller,1,"R31,291.09",No
+ORD-10242,04/05/2026,western cape,Battery 10kWh,Online,1,,No
+ORD-10243,10 Apr 2025,western cape,Panel 450W,Online,1,"R2,473.06",Yes
+ORD-10244,29 Mar 2026,western cape,Install Service,Online,1,"R4,113.06",yes
+ORD-10245,2026-03-22,GAUTENG,Solar Geyser,Reseller,4,R 33 182.07,No
+ORD-10246,29 Jun 2025,Eastern Cape,Inverter 5kW,Store,2,30467.84,No
+ORD-10247,30 Jul 2025,western cape,Inverter 5kW,Online,2,30092.11,Yes
+ORD-10248,09/03/2025,KwaZulu-Natal,Install Service,Store,1,"R4,374.75",N
+ORD-10249,03 Apr 2025,western cape,Solar Geyser,Online,1,"R8,785.71",No
+ORD-10250,2026-01-11,KwaZulu-Natal,Solar Geyser,Reseller,1,R 8 433.11,N
+ORD-10251,13/06/2026,KZN,Solar Geyser,Reseller,1,8742.16,Yes
+ORD-10252,26 Oct 2025,Limpopo,Solar Geyser,Online,10,R 85 443.74,Yes
+ORD-10253,07/09/2025,Limpopo,Solar Geyser,Online,1,"R8,263.24",Yes
+ORD-10254,09/04/2025,Limpopo,Inverter 5kW,Online,1,15246.88,N
+ORD-10255,2025-04-16,Eastern Cape,Battery 10kWh,Store,3,"R96,196.36",Y
+ORD-10256,28 May 2026,,Battery 10kWh,Online,1,30100.18,No
+ORD-10257,2025-05-31,KZN,Install Service,Reseller,1,4228.48,N
+ORD-10258,23/06/2026,KZN,Solar Geyser,Online,1,8946.17,yes
+ORD-10259,23 Mar 2026,Gauteng,Install Service,Store,3,13382.24,Y
+ORD-10260,31/05/2025,gauteng ,Battery 10kWh,Reseller,1,31092.11,No
+ORD-10261,2025-03-12,KZN,Battery 10kWh,Store,1,"R31,364.81",N
+ORD-10262,17 Feb 2025,,Solar Geyser,Store,1,"R8,676.45",Y
+ORD-10263,2025-02-06,Gauteng,Install Service,Store,1,"R4,104.76",Yes
+ORD-10264,09 Nov 2025,western cape,Battery 10kWh,Online,2,R 60 192.69,N
+ORD-10265,01/06/2025,,Panel 450W,Store,1,"R2,281.93",yes
+ORD-10266,07 Sep 2025,,Solar Geyser,Online,2,R 16 715.04,N
+ORD-10267,26 Jul 2025,Eastern Cape,Install Service,Store,2,R 8 514.80,yes
+ORD-10268,01 Feb 2025,KZN,Inverter 5kW,Online,1,R 14 241.73,yes
+ORD-10269,2025-06-16,western cape,Inverter 5kW,Online,1,"R14,453.56",Yes
+ORD-10270,2025-06-12,Limpopo,Install Service,Store,1,R 4 442.07,N
+ORD-10271,2025-12-29,KZN,Solar Geyser,Store,2,17978.75,yes
+ORD-10272,24 May 2025,gauteng ,Inverter 5kW,Reseller,2,30533.01,N
+ORD-10273,03 Oct 2025,,Inverter 5kW,Online,1,R 14 109.29,N
+ORD-10274,12 Feb 2026,,Install Service,Online,1,"R4,432.48",N
+ORD-10275,09 Apr 2026,Limpopo,Panel 450W,Reseller,1,"R2,337.22",N
+ORD-10276,26/11/2025,western cape,Solar Geyser,Online,3,R 26 590.87,Y
+ORD-10277,08/11/2025,KwaZulu-Natal,Inverter 5kW,Reseller,1,"R14,533.41",No
+ORD-10278,2025-11-30,Gauteng,Inverter 5kW,Store,10,,Y
+ORD-10279,25/05/2026,Limpopo,Battery 10kWh,Reseller,4,R 129 006.05,N
+ORD-10280,2026-02-03,gauteng ,Panel 450W,Reseller,1,"R2,397.72",No
+ORD-10281,12 Apr 2025,GAUTENG,Panel 450W,Online,1,R 2 349.28,N
+ORD-10282,14/05/2026,Limpopo,Panel 450W,Reseller,1,,Yes
+ORD-10283,24 Jun 2025,GAUTENG,Battery 10kWh,Online,1,32927.81,yes
+ORD-10284,18/12/2025,Limpopo,Install Service,Online,4,"R16,957.60",Y
+ORD-10285,12/07/2025,,Panel 450W,Reseller,1,2406.56,Yes
+ORD-10286,2026-02-26,western cape,Solar Geyser,Store,3,25125.41,Yes
+ORD-10287,16/01/2025,Limpopo,Solar Geyser,Reseller,1,R 8 547.13,No
+ORD-10288,23 Jul 2025,gauteng ,Panel 450W,Online,2,R 4 570.85,Yes
+ORD-10289,19/03/2025,Gauteng,Inverter 5kW,Reseller,4,R 58 836.85,Yes
+ORD-10290,27/11/2025,gauteng ,Inverter 5kW,Reseller,2,"R28,995.05",Yes
+ORD-10291,24/12/2025,,Inverter 5kW,Online,1,"R14,546.83",N
+ORD-10292,25 Feb 2025,GAUTENG,Install Service,Store,1,"R4,150.30",Yes
+ORD-10293,2026-04-12,Western Cape,Battery 10kWh,Reseller,1,30530.57,N
+ORD-10294,2025-08-15,gauteng ,Panel 450W,Online,1,R 2 467.84,No
+ORD-10295,02 Jan 2026,KwaZulu-Natal,Panel 450W,Online,1,"R2,491.89",yes
+ORD-10296,30/01/2026,Limpopo,Battery 10kWh,Online,1,"R29,915.07",N
+ORD-10297,15 Jul 2025,Gauteng,Panel 450W,Store,1,"R2,308.37",No
+ORD-10298,2025-09-05,Limpopo,Inverter 5kW,Store,1,14367.06,N
+ORD-10299,03 Sep 2025,,Inverter 5kW,Online,1,R 14 284.62,yes
+ORD-10300,03 May 2026,western cape,Install Service,Reseller,1,4436.28,N
+ORD-10301,2026-01-12,Limpopo,Install Service,Online,1,"R4,323.69",Y
+ORD-10302,2025-10-04,KZN,Panel 450W,Reseller,1,"R2,428.59",Yes
+ORD-10303,01 Jul 2025,KwaZulu-Natal,Inverter 5kW,Reseller,1,"R14,976.29",yes
+ORD-10304,17 Jul 2025,KZN,Solar Geyser,Store,2,"R16,356.47",yes
+ORD-10305,2026-02-18,western cape,Panel 450W,Online,3,7409.10,Yes
+ORD-10306,11/01/2026,Western Cape,Battery 10kWh,Store,4,119129.87,yes
+ORD-10307,2025-04-11,Gauteng,Inverter 5kW,Store,1,14368.95,Yes
+ORD-10308,2025-06-15,Limpopo,Panel 450W,Store,1,"R2,324.84",No
+ORD-10309,22 Aug 2025,,Install Service,Store,1,4284.35,Yes
+ORD-10310,25 Apr 2025,Gauteng,Battery 10kWh,Online,4,R 130 347.53,Yes
+ORD-10311,2025-02-08,KZN,Battery 10kWh,Reseller,1,32716.80,N
+ORD-10312,15/08/2025,KwaZulu-Natal,Battery 10kWh,Reseller,2,61701.77,Y
+ORD-10313,09 Apr 2026,GAUTENG,Install Service,Store,1,R 4 364.21,No
+ORD-10314,14 Feb 2025,Western Cape,Install Service,Reseller,1,,yes
+ORD-10315,13 Sep 2025,western cape,Solar Geyser,Online,1,"R8,411.57",No
+ORD-10316,14/05/2026,GAUTENG,Panel 450W,Reseller,1,R 2 309.50,yes
+ORD-10317,03/11/2025,gauteng ,Inverter 5kW,Reseller,4,R 56 676.05,N
+ORD-10318,2025-06-23,gauteng ,Inverter 5kW,Reseller,2,29327.76,yes
+ORD-10319,13/01/2025,Western Cape,Battery 10kWh,Online,1,29842.30,yes
+ORD-10320,04/04/2026,GAUTENG,Solar Geyser,Reseller,1,R 8 499.62,Yes
+ORD-10321,16 Feb 2025,KwaZulu-Natal,Solar Geyser,Reseller,1,R 8 980.84,Y
+ORD-10322,28 Sep 2025,KwaZulu-Natal,Solar Geyser,Online,2,R 17 920.13,yes
+ORD-10323,04/04/2025,Western Cape,Battery 10kWh,Online,2,65570.66,No
+ORD-10324,2025-01-29,Limpopo,Solar Geyser,Reseller,3,"R26,563.91",No
+ORD-10325,15/04/2025,KwaZulu-Natal,Battery 10kWh,Online,2,"R61,554.18",yes
+ORD-10326,2025-05-20,Gauteng,Install Service,Online,4,"R17,708.08",Y
+ORD-10327,2026-02-17,western cape,Solar Geyser,Reseller,4,R 34 175.97,Y
+ORD-10328,24/03/2025,gauteng ,Inverter 5kW,Online,2,R 28 405.45,N
+ORD-10329,06 May 2026,Limpopo,Inverter 5kW,Store,1,"R14,526.42",No
+ORD-10330,18/10/2025,gauteng ,Solar Geyser,Store,2,R 17 124.42,Yes
+ORD-10331,30 Jun 2025,KwaZulu-Natal,Inverter 5kW,Reseller,1,13955.60,No
+ORD-10332,26 Apr 2026,GAUTENG,Solar Geyser,Store,2,R 17 128.30,Y
+ORD-10333,25 Mar 2025,,Solar Geyser,Store,2,16794.91,yes
+ORD-10334,2026-05-08,Western Cape,Inverter 5kW,Online,1,14481.35,N
+ORD-10335,29/03/2025,KwaZulu-Natal,Inverter 5kW,Reseller,2,R 29 051.36,No
+ORD-10336,2026-03-28,Limpopo,Panel 450W,Reseller,1,,Yes
+ORD-10337,15 Aug 2025,Eastern Cape,Battery 10kWh,Online,2,60635.93,Y
+ORD-10338,15 Apr 2026,,Inverter 5kW,Online,2,30057.90,N
+ORD-10339,2025-03-17,Limpopo,Panel 450W,Online,1,R 2 374.83,N
+ORD-10340,2026-02-06,GAUTENG,Install Service,Store,1,R 4 482.01,Y
+ORD-10341,28 Feb 2025,Western Cape,Panel 450W,Store,1,"R2,342.15",yes
+ORD-10342,2025-05-04,,Inverter 5kW,Online,1,15326.38,yes
+ORD-10343,22 Jun 2025,Gauteng,Battery 10kWh,Store,2,61651.34,Yes
+ORD-10344,03/09/2025,Gauteng,Battery 10kWh,Reseller,2,"R62,861.17",yes
+ORD-10345,13 Apr 2025,Western Cape,Battery 10kWh,Store,2,"R64,697.98",yes
+ORD-10346,2025-07-17,Eastern Cape,Panel 450W,Online,1,R 2 496.18,Yes
+ORD-10347,22 Sep 2025,KZN,Inverter 5kW,Online,1,15392.21,Y
+ORD-10348,14/09/2025,Gauteng,Install Service,Online,10,"R43,926.50",yes
+ORD-10349,2025-06-04,gauteng ,Panel 450W,Online,2,4934.55,Y
+ORD-10350,2026-02-06,,Panel 450W,Reseller,10,R 24 222.60,Yes
+ORD-10351,05 Jan 2026,Gauteng,Battery 10kWh,Online,2,"R61,452.43",No
+ORD-10352,05/01/2026,Gauteng,Panel 450W,Store,1,2366.15,Y
+ORD-10353,11 May 2026,Gauteng,Battery 10kWh,Reseller,1,30519.92,No
+ORD-10354,28/05/2025,,Battery 10kWh,Reseller,1,,Y
+ORD-10355,2025-05-23,KZN,Solar Geyser,Reseller,4,"R35,645.54",Y
+ORD-10356,2025-04-12,gauteng ,Battery 10kWh,Store,3,"R96,948.18",yes
+ORD-10357,07 Jan 2026,KZN,Install Service,Store,3,12481.02,Yes
+ORD-10358,2025-12-12,Western Cape,Battery 10kWh,Store,4,R 129 125.95,No
+ORD-10359,19/05/2025,KZN,Inverter 5kW,Reseller,1,R 15 299.03,yes
+ORD-10360,22 Jun 2025,,Install Service,Reseller,1,"R4,185.67",yes
+ORD-10361,17 Mar 2025,KwaZulu-Natal,Inverter 5kW,Store,2,"R28,146.28",yes
+ORD-10362,15/03/2026,Limpopo,Solar Geyser,Online,3,"R25,159.20",No
+ORD-10363,2025-10-02,,Inverter 5kW,Store,2,"R28,574.93",Y
+ORD-10364,2025-04-12,gauteng ,Inverter 5kW,Online,1,"R14,037.13",Y
+ORD-10365,2025-12-16,KwaZulu-Natal,Inverter 5kW,Online,1,14368.55,No
+ORD-10366,26 Nov 2025,KwaZulu-Natal,Battery 10kWh,Online,3,R 89 365.43,Yes
+ORD-10367,01 Mar 2026,KZN,Solar Geyser,Store,1,8650.55,N
+ORD-10368,2025-01-14,KZN,Solar Geyser,Reseller,4,,yes
+ORD-10369,2025-06-10,KwaZulu-Natal,Solar Geyser,Store,1,R 8 288.51,N
+ORD-10370,19 Dec 2025,,Install Service,Store,2,"R8,879.30",No
+ORD-10371,22 Sep 2025,Eastern Cape,Panel 450W,Reseller,3,"R7,329.06",yes
+ORD-10372,06 Jan 2026,Eastern Cape,Install Service,Online,2,"R8,346.54",yes
+ORD-10373,04 Jun 2025,GAUTENG,Inverter 5kW,Online,1,15466.58,Yes
+ORD-10374,29/05/2026,GAUTENG,Inverter 5kW,Online,2,28461.80,No
+ORD-10375,30/01/2025,Western Cape,Battery 10kWh,Reseller,3,,yes
+ORD-10376,03 Feb 2026,Gauteng,Panel 450W,Online,1,"R2,446.48",N
+ORD-10377,26/12/2025,Western Cape,Solar Geyser,Online,1,8437.46,yes
+ORD-10378,22/01/2025,KZN,Battery 10kWh,Reseller,2,"R60,994.22",yes
+ORD-10379,02/11/2025,GAUTENG,Panel 450W,Store,1,"R2,391.42",yes
+ORD-10380,01/04/2025,,Battery 10kWh,Reseller,1,"R32,576.95",N
+ORD-10381,06 Aug 2025,KwaZulu-Natal,Install Service,Online,1,4401.98,N
+ORD-10382,2025-07-06,gauteng ,Panel 450W,Online,3,"R7,493.12",Yes
+ORD-10383,2025-05-17,Eastern Cape,Battery 10kWh,Reseller,1,"R32,127.88",N
+ORD-10384,03/04/2025,Gauteng,Panel 450W,Reseller,1,2478.63,No
+ORD-10385,26/07/2025,gauteng ,Solar Geyser,Reseller,1,"R8,553.35",Yes
+ORD-10386,2025-02-19,Limpopo,Battery 10kWh,Store,1,,Yes
+ORD-10387,03 Jul 2025,gauteng ,Inverter 5kW,Reseller,2,28356.77,yes
+ORD-10388,2026-05-24,gauteng ,Solar Geyser,Store,1,,No
+ORD-10389,2025-01-16,KZN,Battery 10kWh,Reseller,1,"R32,887.88",yes
+ORD-10390,01/10/2025,Limpopo,Solar Geyser,Store,1,R 8 136.36,N
+ORD-10391,2025-10-03,KZN,Panel 450W,Store,1,"R2,384.05",N
+ORD-10392,27 May 2025,,Solar Geyser,Reseller,1,,N
+ORD-10393,2025-09-04,Gauteng,Inverter 5kW,Store,2,28167.30,Y
+ORD-10394,2025-11-29,Eastern Cape,Panel 450W,Reseller,2,,N
+ORD-10395,07 Jun 2026,KZN,Battery 10kWh,Store,2,"R65,963.34",Yes
+ORD-10396,2026-02-07,Limpopo,Install Service,Reseller,1,4346.82,No
+ORD-10397,29 Sep 2025,,Battery 10kWh,Store,4,125043.46,Y
+ORD-10398,2025-08-15,Limpopo,Inverter 5kW,Online,1,"R15,122.77",yes
+ORD-10399,02 Sep 2025,Gauteng,Inverter 5kW,Store,1,"R14,974.85",N
+ORD-10400,2026-01-06,KwaZulu-Natal,Panel 450W,Store,1,"R2,287.55",Y
+ORD-10401,18/06/2026,gauteng ,Battery 10kWh,Store,1,"R29,989.49",N
+ORD-10402,28 Jun 2025,Western Cape,Install Service,Reseller,1,"R4,356.08",yes
+ORD-10403,2026-06-20,,Battery 10kWh,Store,3,R 91 600.60,Yes
+ORD-10404,2025-07-02,western cape,Battery 10kWh,Store,2,"R61,210.47",Yes
+ORD-10405,22/06/2026,,Panel 450W,Store,3,R 6 898.50,Yes
+ORD-10406,30/03/2026,KZN,Panel 450W,Reseller,1,"R2,427.16",Y
+ORD-10407,20 Sep 2025,Western Cape,Battery 10kWh,Reseller,1,"R32,503.02",Y
+ORD-10408,17/01/2026,KZN,Solar Geyser,Store,2,"R16,791.15",Y
+ORD-10409,2026-03-01,,Panel 450W,Reseller,4,9639.14,N
+ORD-10410,19/04/2026,KZN,Panel 450W,Store,1,2367.45,No
+ORD-10411,2026-06-09,western cape,Solar Geyser,Reseller,2,R 17 530.86,yes
+ORD-10412,2026-02-01,gauteng ,Panel 450W,Store,1,"R2,304.26",Yes
+ORD-10413,09/08/2025,Eastern Cape,Install Service,Online,1,"R4,420.80",Y
+ORD-10414,04 Mar 2026,GAUTENG,Install Service,Store,1,"R4,233.13",yes
+ORD-10415,14 Jul 2025,western cape,Install Service,Online,10,R 41 337.66,yes
+ORD-10416,28/01/2026,Gauteng,Battery 10kWh,Store,2,"R61,370.06",yes
+ORD-10417,2025-09-12,GAUTENG,Panel 450W,Online,3,"R7,389.52",No
+ORD-10418,18/01/2026,Western Cape,Panel 450W,Store,2,"R4,853.00",Y
+ORD-10419,22/02/2025,Gauteng,Battery 10kWh,Store,1,,No
+ORD-10420,26 Mar 2026,Eastern Cape,Battery 10kWh,Store,1,,N
+ORD-10421,2025-07-28,GAUTENG,Inverter 5kW,Online,1,14621.32,Y
+ORD-10422,2026-05-25,Eastern Cape,Inverter 5kW,Online,1,15067.01,yes
+ORD-10423,2025-08-05,Limpopo,Install Service,Online,3,12346.80,N
+ORD-10424,08 Apr 2025,western cape,Inverter 5kW,Reseller,3,R 46 268.56,N
+ORD-10425,2026-03-11,Eastern Cape,Inverter 5kW,Store,3,"R46,142.95",No
+ORD-10426,23 Nov 2025,Western Cape,Install Service,Online,2,"R8,378.61",No
+ORD-10427,05 Feb 2026,Limpopo,Solar Geyser,Reseller,1,"R8,239.47",Yes
+ORD-10428,22/07/2025,gauteng ,Panel 450W,Online,1,"R2,295.07",yes
+ORD-10429,06/05/2025,Eastern Cape,Inverter 5kW,Store,10,R 154 051.21,Yes
+ORD-10430,24 May 2026,Limpopo,Solar Geyser,Online,1,"R8,351.07",No
+ORD-10431,2025-05-24,,Panel 450W,Store,1,2472.28,Yes
+ORD-10432,2025-04-14,GAUTENG,Solar Geyser,Store,1,8948.97,yes
+ORD-10433,06/04/2026,gauteng ,Panel 450W,Reseller,1,"R2,434.61",Y
+ORD-10434,11/04/2026,Eastern Cape,Solar Geyser,Online,2,"R16,401.49",Yes
+ORD-10435,10/02/2025,,Install Service,Store,2,8471.71,Yes
+ORD-10436,2026-01-19,Eastern Cape,Inverter 5kW,Store,1,"R14,976.29",No
+ORD-10437,25/09/2025,Limpopo,Solar Geyser,Reseller,1,"R8,313.92",Yes
+ORD-10438,29/11/2025,KwaZulu-Natal,Panel 450W,Online,1,"R2,391.14",yes
+ORD-10439,18 Feb 2026,Limpopo,Install Service,Online,1,"R4,107.20",Yes
+ORD-10440,16 Jan 2025,Western Cape,Solar Geyser,Reseller,4,34154.45,No
+ORD-10441,31/03/2025,,Inverter 5kW,Reseller,1,"R14,358.54",Yes
+ORD-10442,2025-10-26,Western Cape,Install Service,Reseller,4,R 16 351.79,Y
+ORD-10443,2025-03-05,,Inverter 5kW,Reseller,1,"R14,471.87",No
+ORD-10444,2025-11-07,Gauteng,Battery 10kWh,Store,1,R 32 204.24,N
+ORD-10445,21 Feb 2026,GAUTENG,Solar Geyser,Online,1,8319.43,yes
+ORD-10446,2025-05-24,Gauteng,Inverter 5kW,Store,1,"R14,289.52",Yes
+ORD-10447,25 May 2026,gauteng ,Install Service,Online,3,13375.93,Yes
+ORD-10448,2026-01-10,Eastern Cape,Panel 450W,Reseller,1,"R2,428.39",N
+ORD-10449,19 May 2025,Eastern Cape,Battery 10kWh,Reseller,3,98374.63,Y
+ORD-10450,18 Jun 2025,western cape,Panel 450W,Reseller,1,2408.98,Y
+ORD-10451,2025-04-29,Western Cape,Solar Geyser,Online,10,"R88,077.53",Y
+ORD-10452,14 Apr 2026,Gauteng,Install Service,Store,1,4271.68,N
+ORD-10453,17/12/2025,,Panel 450W,Store,1,2270.87,yes
+ORD-10454,05/01/2025,KZN,Battery 10kWh,Store,1,"R29,753.07",Y
+ORD-10455,03/11/2025,Eastern Cape,Panel 450W,Reseller,1,"R2,385.40",Yes
+ORD-10456,27/10/2025,KZN,Battery 10kWh,Reseller,1,30593.40,Y
+ORD-10457,2025-09-05,KZN,Solar Geyser,Store,1,"R8,663.47",yes
+ORD-10458,04/06/2025,western cape,Battery 10kWh,Store,1,30859.18,yes
+ORD-10459,03 Jun 2026,Gauteng,Install Service,Online,1,"R4,423.78",No
+ORD-10460,17/04/2025,gauteng ,Inverter 5kW,Reseller,1,"R15,203.58",Y
+ORD-10461,2026-01-21,Limpopo,Inverter 5kW,Reseller,4,61337.61,yes
+ORD-10462,31 Mar 2026,KZN,Battery 10kWh,Reseller,10,308930.75,Yes
+ORD-10463,26 May 2026,gauteng ,Panel 450W,Reseller,1,"R2,493.05",N
+ORD-10464,04 Apr 2026,Eastern Cape,Battery 10kWh,Online,3,97919.01,yes
+ORD-10465,2026-05-10,,Inverter 5kW,Reseller,1,"R15,400.67",Y
+ORD-10466,17 Feb 2025,Western Cape,Panel 450W,Store,1,,Y
+ORD-10467,27 Jan 2025,KZN,Panel 450W,Store,2,"R4,701.90",yes
+ORD-10468,12 Oct 2025,KwaZulu-Natal,Battery 10kWh,Online,1,31597.08,No
+ORD-10469,13/06/2026,Gauteng,Solar Geyser,Reseller,1,"R8,763.54",yes
+ORD-10470,28/01/2026,Western Cape,Battery 10kWh,Reseller,10,"R303,166.63",yes
+ORD-10471,25/03/2026,Eastern Cape,Panel 450W,Store,1,"R2,314.13",Yes
+ORD-10472,28/07/2025,Gauteng,Install Service,Online,1,4426.70,yes
+ORD-10473,27/04/2026,KwaZulu-Natal,Install Service,Reseller,3,"R12,705.83",N
+ORD-10474,23 Oct 2025,,Solar Geyser,Store,1,"R8,793.25",yes
+ORD-10475,2026-01-04,,Battery 10kWh,Reseller,10,326224.48,N
+ORD-10476,24 Apr 2025,gauteng ,Battery 10kWh,Store,1,30281.26,N
+ORD-10477,2025-12-16,GAUTENG,Panel 450W,Reseller,1,"R2,450.45",Y
+ORD-10478,28/02/2026,gauteng ,Battery 10kWh,Reseller,1,"R30,816.87",Yes
+ORD-10479,30 Aug 2025,GAUTENG,Install Service,Online,1,4146.27,No
+ORD-10480,02 Sep 2025,KZN,Install Service,Store,1,"R4,177.17",No
+ORD-10481,29 Jan 2026,Limpopo,Install Service,Store,4,17481.64,Y
+ORD-10482,2025-08-07,KwaZulu-Natal,Inverter 5kW,Online,1,R 14 506.66,Y
+ORD-10483,15 Mar 2025,GAUTENG,Solar Geyser,Store,3,"R25,175.09",yes
+ORD-10484,2026-05-31,Gauteng,Solar Geyser,Reseller,10,R 86 302.62,N
+ORD-10485,24/04/2025,Limpopo,Panel 450W,Reseller,1,"R2,406.40",No
+ORD-10486,12 Aug 2025,Limpopo,Install Service,Reseller,3,12432.13,Yes
+ORD-10487,2025-08-17,western cape,Inverter 5kW,Reseller,1,R 14 731.29,Yes
+ORD-10488,26 Apr 2025,Gauteng,Panel 450W,Store,1,R 2 487.64,Y
+ORD-10489,04/12/2025,,Battery 10kWh,Store,1,"R31,276.05",No
+ORD-10490,2025-12-16,gauteng ,Install Service,Reseller,1,"R4,231.29",Y
+ORD-10491,17/01/2025,Western Cape,Panel 450W,Reseller,3,7339.74,yes
+ORD-10492,2025-01-24,Limpopo,Install Service,Store,2,"R8,156.46",Y
+ORD-10493,2025-12-30,Gauteng,Inverter 5kW,Reseller,2,"R28,876.74",No
+ORD-10494,2025-12-30,KwaZulu-Natal,Panel 450W,Online,4,R 9 800.56,No
+ORD-10495,08/01/2026,Eastern Cape,Panel 450W,Online,1,"R2,269.78",Yes
+ORD-10496,25 Jun 2026,Gauteng,Install Service,Online,1,"R4,225.01",yes
+ORD-10497,16/06/2026,GAUTENG,Panel 450W,Online,3,"R7,291.38",Yes
+ORD-10498,2025-04-24,Eastern Cape,Inverter 5kW,Online,2,"R29,545.02",No
+ORD-10499,14 Mar 2025,Western Cape,Battery 10kWh,Online,1,R 31 545.67,No
+ORD-10500,2025-07-29,Western Cape,Battery 10kWh,Store,1,R 30 042.35,N
+ORD-10501,2026-03-27,KZN,Solar Geyser,Reseller,2,17492.59,No
+ORD-10502,26/04/2026,gauteng ,Panel 450W,Reseller,2,R 4 557.37,No
+ORD-10503,23 Aug 2025,Gauteng,Solar Geyser,Online,1,8808.27,Yes
+ORD-10504,2025-07-24,Gauteng,Solar Geyser,Reseller,1,"R8,142.91",Y
+ORD-10505,2026-02-28,gauteng ,Battery 10kWh,Online,1,R 31 243.17,No
+ORD-10506,16/06/2025,Gauteng,Install Service,Online,2,8195.22,Yes
+ORD-10507,29 Mar 2025,gauteng ,Install Service,Reseller,2,8651.53,Yes
+ORD-10508,2025-10-25,GAUTENG,Panel 450W,Reseller,1,2251.01,N
+ORD-10509,2025-08-02,,Solar Geyser,Online,2,17522.04,Y
+ORD-10510,2026-06-17,gauteng ,Battery 10kWh,Store,2,"R59,977.94",yes
+ORD-10511,06/11/2025,Western Cape,Battery 10kWh,Online,3,90560.70,Yes
+ORD-10512,18 Mar 2025,KZN,Solar Geyser,Store,1,R 8 722.25,N
+ORD-10513,2025-08-04,GAUTENG,Solar Geyser,Store,4,35409.94,Yes
+ORD-10514,04/07/2025,western cape,Install Service,Store,4,16995.13,Yes
+ORD-10515,29 Nov 2025,Eastern Cape,Panel 450W,Reseller,1,,yes
+ORD-10516,08 Oct 2025,KwaZulu-Natal,Inverter 5kW,Store,1,"R14,782.70",Yes
+ORD-10517,02/09/2025,KZN,Battery 10kWh,Reseller,3,"R94,364.10",yes
+ORD-10518,11 Jan 2026,Gauteng,Solar Geyser,Reseller,2,"R17,936.17",Y
+ORD-10519,08 Sep 2025,gauteng ,Panel 450W,Reseller,4,9515.02,No
+ORD-10520,12/08/2025,gauteng ,Battery 10kWh,Online,3,97865.11,Y
+ORD-10521,25/03/2026,Western Cape,Install Service,Store,2,8721.57,yes
+ORD-10522,29 Jan 2025,,Solar Geyser,Online,2,"R16,574.75",Yes
+ORD-10523,2025-03-11,gauteng ,Panel 450W,Store,1,"R2,265.08",Yes
+ORD-10524,26 May 2025,western cape,Install Service,Store,1,,No
+ORD-10525,13/04/2025,gauteng ,Battery 10kWh,Store,1,31048.57,yes
+ORD-10526,2025-11-27,KwaZulu-Natal,Inverter 5kW,Reseller,1,"R15,233.60",yes
+ORD-10527,2025-10-12,,Install Service,Store,1,4135.48,yes
+ORD-10528,04/07/2025,western cape,Solar Geyser,Reseller,1,,Yes
+ORD-10529,2025-08-17,KwaZulu-Natal,Solar Geyser,Store,1,8112.43,Y
+ORD-10530,2025-06-30,Limpopo,Inverter 5kW,Reseller,1,"R15,091.65",Yes
+ORD-10531,2025-09-12,Western Cape,Inverter 5kW,Online,1,14539.26,N
+ORD-10532,2026-01-10,gauteng ,Inverter 5kW,Reseller,2,29360.66,N
+ORD-10533,2026-01-14,Eastern Cape,Inverter 5kW,Reseller,1,R 14 681.56,N
+ORD-10534,2025-04-06,KZN,Panel 450W,Store,1,"R2,368.93",Yes
+ORD-10535,02/05/2025,Limpopo,Inverter 5kW,Online,1,R 14 508.83,Yes
+ORD-10536,06/06/2026,gauteng ,Inverter 5kW,Online,1,14283.67,N
+ORD-10537,2026-06-22,gauteng ,Solar Geyser,Online,1,8252.67,N
+ORD-10538,2025-09-29,Eastern Cape,Panel 450W,Reseller,4,9457.15,yes
+ORD-10539,11 Apr 2025,Eastern Cape,Inverter 5kW,Store,1,"R15,172.08",yes
+ORD-10540,2025-07-04,Eastern Cape,Install Service,Reseller,1,R 4 343.84,Yes
+ORD-10541,28/08/2025,KwaZulu-Natal,Panel 450W,Reseller,2,"R4,567.82",Yes
+ORD-10542,12 Jan 2026,gauteng ,Inverter 5kW,Store,2,R 27 946.72,No
+ORD-10543,06 Feb 2025,KwaZulu-Natal,Battery 10kWh,Reseller,1,"R30,162.69",No
+ORD-10544,09/03/2025,Western Cape,Panel 450W,Online,1,"R2,290.38",N
+ORD-10545,2026-01-18,,Install Service,Online,3,13152.26,No
+ORD-10546,27/04/2026,Gauteng,Inverter 5kW,Store,1,"R15,164.75",No
+ORD-10547,2025-12-18,Western Cape,Panel 450W,Online,2,"R4,509.67",No
+ORD-10548,2025-09-22,western cape,Install Service,Online,1,4302.84,Y
+ORD-10549,04 May 2025,GAUTENG,Battery 10kWh,Reseller,10,"R301,912.77",yes
+ORD-10550,28/02/2025,KZN,Inverter 5kW,Store,1,R 14 208.71,Y
+ORD-10551,17/08/2025,gauteng ,Inverter 5kW,Online,10,143659.22,N
+ORD-10552,2025-04-17,GAUTENG,Solar Geyser,Store,4,32650.30,Yes
+ORD-10553,2026-01-21,Eastern Cape,Battery 10kWh,Online,3,R 95 565.90,N
+ORD-10554,14/01/2026,,Install Service,Store,10,"R41,367.08",No
+ORD-10555,2025-09-19,Gauteng,Inverter 5kW,Reseller,1,"R15,431.27",N
+ORD-10556,06 Aug 2025,GAUTENG,Battery 10kWh,Store,3,R 89 192.44,yes
+ORD-10557,27/08/2025,GAUTENG,Panel 450W,Reseller,1,R 2 491.74,No
+ORD-10558,2026-01-15,Western Cape,Battery 10kWh,Store,1,"R31,330.38",Yes
+ORD-10559,2025-02-06,Eastern Cape,Install Service,Reseller,1,R 4 232.76,N
+ORD-10560,07/12/2025,GAUTENG,Install Service,Store,2,8410.59,Yes
+ORD-10561,14 Jun 2025,Western Cape,Panel 450W,Reseller,1,2489.62,No
+ORD-10562,2025-07-21,,Battery 10kWh,Store,3,"R92,075.59",Y
+ORD-10563,16 Feb 2025,western cape,Inverter 5kW,Online,4,R 59 488.35,Yes
+ORD-10564,2025-01-05,western cape,Inverter 5kW,Reseller,1,"R14,334.90",No
+ORD-10565,2025-01-20,Eastern Cape,Solar Geyser,Store,1,,Yes
+ORD-10566,19/06/2026,KwaZulu-Natal,Battery 10kWh,Online,1,R 31 076.43,Yes
+ORD-10567,28/09/2025,GAUTENG,Inverter 5kW,Reseller,1,"R14,047.37",yes
+ORD-10568,16 Dec 2025,Gauteng,Install Service,Online,1,4134.78,N
+ORD-10569,30/01/2026,gauteng ,Battery 10kWh,Online,2,60912.28,Y
+ORD-10570,2025-06-05,,Inverter 5kW,Online,3,R 43 949.72,N
+ORD-10571,22 Mar 2026,Eastern Cape,Inverter 5kW,Online,1,"R15,396.07",yes
+ORD-10572,2026-05-29,Gauteng,Panel 450W,Online,2,"R4,664.06",Y
+ORD-10573,2025-10-25,Western Cape,Inverter 5kW,Store,2,30040.81,yes
+ORD-10574,15 May 2025,western cape,Inverter 5kW,Store,1,"R14,666.59",yes
+ORD-10575,2026-06-20,KwaZulu-Natal,Battery 10kWh,Reseller,1,"R31,709.44",No
+ORD-10576,2025-06-04,KwaZulu-Natal,Inverter 5kW,Online,4,R 61 235.19,Y
+ORD-10577,2026-06-18,gauteng ,Battery 10kWh,Reseller,2,"R62,542.72",Yes
+ORD-10578,2026-02-01,Eastern Cape,Panel 450W,Store,1,2312.23,N
+ORD-10579,05/03/2026,,Battery 10kWh,Online,2,64544.43,Yes
+ORD-10580,12 Apr 2026,GAUTENG,Solar Geyser,Online,2,"R16,699.61",N
+ORD-10581,05/02/2025,KZN,Battery 10kWh,Reseller,2,65024.02,Yes
+ORD-10582,2025-05-29,western cape,Panel 450W,Reseller,2,4855.99,No
+ORD-10583,20/04/2025,GAUTENG,Solar Geyser,Online,1,8835.70,No
+ORD-10584,01/02/2026,Limpopo,Panel 450W,Online,2,4679.34,Yes
+ORD-10585,23/09/2025,Eastern Cape,Panel 450W,Store,1,2488.10,No
+ORD-10586,13 May 2025,KwaZulu-Natal,Inverter 5kW,Online,4,58840.69,Yes
+ORD-10587,19 Sep 2025,KwaZulu-Natal,Install Service,Store,1,"R4,495.76",No
+ORD-10588,2025-12-16,,Inverter 5kW,Store,2,"R28,072.97",Yes
+ORD-10589,2025-09-18,KwaZulu-Natal,Install Service,Store,1,,yes
+ORD-10590,2025-11-05,Gauteng,Battery 10kWh,Reseller,2,"R62,001.24",N
+ORD-10591,08/09/2025,western cape,Solar Geyser,Reseller,10,87542.83,yes
+ORD-10592,25/01/2026,Gauteng,Panel 450W,Store,3,R 6 847.45,No
+ORD-10593,24 Nov 2025,Gauteng,Inverter 5kW,Reseller,3,46286.20,N
+ORD-10594,2025-12-14,KwaZulu-Natal,Panel 450W,Store,3,7333.74,No
+ORD-10595,2025-03-07,Western Cape,Solar Geyser,Store,1,8896.97,Yes
+ORD-10596,11/03/2025,western cape,Panel 450W,Store,2,R 4 597.38,N
+ORD-10597,14/11/2025,KwaZulu-Natal,Install Service,Reseller,1,4454.85,Yes
+ORD-10598,15 Jun 2026,Western Cape,Solar Geyser,Online,1,8473.83,No
+ORD-10599,2026-01-07,,Install Service,Online,1,4481.40,N
+ORD-10600,19 Mar 2026,western cape,Solar Geyser,Reseller,2,"R16,970.88",yes
+ORD-10104,2025-01-04,Western Cape,Install Service,Online,4,17341.16,N
+ORD-10228,07/08/2025,,Battery 10kWh,Reseller,4,"R122,489.97",No
+ORD-10060,29/05/2025,Limpopo,Solar Geyser,Online,3,R 26 227.62,Y
+ORD-10225,2026-01-07,Western Cape,Install Service,Online,2,R 8 462.24,N
+ORD-10376,03 Feb 2026,Gauteng,Panel 450W,Online,1,"R2,446.48",N
+ORD-10444,2025-11-07,Gauteng,Battery 10kWh,Store,1,R 32 204.24,N
+ORD-10162,03/05/2026,Limpopo,Battery 10kWh,Online,2,R 59 602.67,yes
+ORD-10390,01/10/2025,Limpopo,Solar Geyser,Store,1,R 8 136.36,N
+ORD-10079,2025-11-05,gauteng ,Panel 450W,Online,2,"R4,695.31",Y
+ORD-10427,05 Feb 2026,Limpopo,Solar Geyser,Reseller,1,"R8,239.47",Yes
+ORD-10207,2026-03-08,Eastern Cape,Solar Geyser,Reseller,1,8486.66,Y
+ORD-10336,2026-03-28,Limpopo,Panel 450W,Reseller,1,,Yes

@@ -1,0 +1,79 @@
+# 🌵 Cactus Analytics
+
+A team of AI agents for business data. Upload a file and they:
+
+1. **Profile** it: work out what kind of data it is, what one row means, and the role of every column.
+2. **Clean** it: fix numbers stored as text (`R1 200,00`), mixed date formats, spelling variants
+   (`gauteng`, `GAUTENG`, `KZN`), missing values and duplicates.
+3. **Visualise** it: pick the 3 to 5 charts that tell its story.
+4. **Answer questions** about it in plain language, backed by SQL it runs on the cleaned data.
+
+Every step is written to a **whiteboard**: what the agent did, why, and the code it ran. The Analyst
+reads the whiteboard and cites it (`[#4]`) when an answer depends on how the data was cleaned.
+The whiteboard exports as Markdown or JSON, so it doubles as an audit trail.
+
+## Run it
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+ant auth login                # or put ANTHROPIC_API_KEY in .env (copy .env.example); skip both for offline mode
+streamlit run app.py
+```
+
+Then open http://localhost:8501 and upload a CSV, or click **Try the sample sales file**.
+
+`ant auth login` (the Anthropic CLI) signs you in through the browser with a Claude Console account; an API key from https://platform.claude.com works too. Without a key the app runs in **offline mode**: rule-based
+agents profile, clean and chart the data, and the Ask tab accepts SQL or simple questions like
+`total Amount by Province`. That makes demos and development free.
+
+Docker: `docker build -t cactus . && docker run -p 8501:8501 --env-file .env cactus`
+
+Tests: `pytest` (they use offline mode and a fake Claude client, so they cost nothing).
+
+## How it keeps costs low
+
+- **The model never reads your rows.** Agents get the schema, per-column stats and at most 8 sample rows
+  (`CACTUS_SAMPLE_ROWS`, set 0 for sensitive data). DuckDB does the real work, so a 1-million-row file costs
+  about the same as a 100-row one, and numbers are exact.
+- **Plans, not free-form code.** The Cleaner and Visualiser return small JSON plans from a fixed menu of
+  operations, which code then runs. That is cheaper than generating code, safe to run on client data
+  without a sandbox, and repeatable.
+- **One call per routine agent.** Profiling, cleaning and charting are one call each, at `low` effort.
+- **Prompt caching** on the Analyst: the dataset context and whiteboard are cached, so follow-up questions
+  pay about a tenth of the input price for them.
+- **Hard caps.** `CACTUS_MAX_ANALYST_STEPS` (default 6) limits queries per question; at most 50 rows go
+  back to the model per query.
+- **Per-agent models.** Every agent defaults to `claude-opus-5-5`. Put the routine agents on
+  `claude-haiku-5-5` in `.env` to cut their cost by about 40x; keep the Analyst on Opus for answers.
+- **Live cost meter** in the sidebar, per agent.
+
+## Safety for business data
+
+- The Analyst's SQL is read-only: one `SELECT`/`WITH` statement, no file access functions, and DuckDB
+  external access is switched off for its queries.
+- Cleaning never invents numbers: values that cannot be parsed become missing and are reported; outliers
+  are flagged in a new column, not deleted.
+- Data stays on your server; only stats and samples are sent to Claude. For POPIA, set
+  `CACTUS_SAMPLE_ROWS=0` for personal data, and tell clients which fields leave the server.
+
+## Layout
+
+```
+app.py                       Streamlit UI: upload, Ask, Charts, Whiteboard, Data tabs
+cactus/orchestrator.py       Runs the agents in order and passes findings along
+cactus/agents/profiler.py    What is this data? Column roles, issues, suggested questions
+cactus/agents/cleaner.py     Cleaning plan from a fixed set of operations, executed in pandas
+cactus/agents/visualiser.py  Chart specs turned into SQL and Plotly figures
+cactus/agents/analyst.py     Q&A tool loop: run_sql and show_chart
+cactus/whiteboard.py         The shared reasoning log
+cactus/engine.py             DuckDB workspace and the SQL guard
+cactus/llm.py                Claude calls, structured outputs, cost meter
+cactus/config.py             Models, effort, limits (all overridable from .env)
+```
+
+## Next steps
+
+- Per-company workspaces and sign-in (Supabase Auth + Postgres for whiteboards and saved questions).
+- Usage limits per company, using the cost meter.
+- A Next.js front end once the flow is proven.
