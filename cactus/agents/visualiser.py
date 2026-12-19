@@ -66,7 +66,7 @@ SYSTEM = (
 
 # Monochrome look: one dark ink for emphasis, greys for everything else. Up to three series get
 # clearly separated lightness steps; more fall back to a validated colour palette.
-INK, MID, LIGHT = "#1c1c1e", "#8e8e93", "#d1d1d6"
+INK, MID, LIGHT = "#1c1c1e", "#8e8e93", "#d8cfc2"
 SERIES = [INK, MID, LIGHT]
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 FONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
@@ -152,7 +152,7 @@ def _layout(fig: go.Figure, title: str, xlab: str, ylab: str) -> go.Figure:
     )
     fig.update_xaxes(title={"text": xlab, "font": {"color": MID, "size": 12}}, showgrid=False, showline=False,
                      ticks="", tickfont={"color": MID}, automargin=True)
-    fig.update_yaxes(title={"text": ylab, "font": {"color": MID, "size": 12}}, showgrid=True, gridcolor="#ededf0",
+    fig.update_yaxes(title={"text": ylab, "font": {"color": MID, "size": 12}}, showgrid=True, gridcolor="#eee8de",
                      zeroline=False, showline=False, ticks="", tickfont={"color": MID}, automargin=True)
     return fig
 
@@ -184,7 +184,7 @@ def build_figure(spec: dict[str, Any], data: pd.DataFrame) -> go.Figure:
         elif chart == "line":
             fill = "tozeroy" if color is None else None
             fig.add_scatter(x=part[x], y=part["value"], mode="lines+markers", name=label, fill=fill,
-                            fillcolor="rgba(142,142,147,0.22)", line={"color": c, "width": 2.5, "shape": "spline",
+                            fillcolor="rgba(184,160,124,0.28)", line={"color": c, "width": 2.5, "shape": "spline",
                                                                        "smoothing": 0.6},
                             marker={"size": 8, "color": c, "line": {"color": "#ffffff", "width": 2}})
         elif chart == "histogram":
@@ -198,7 +198,7 @@ def build_figure(spec: dict[str, Any], data: pd.DataFrame) -> go.Figure:
             ylab = y
         elif chart == "box":
             fig.add_box(x=part[x] if y else None, y=part[y] if y else part[x], name=label,
-                        marker={"color": c}, line={"color": c}, fillcolor="rgba(142,142,147,0.18)")
+                        marker={"color": c}, line={"color": c}, fillcolor="rgba(184,160,124,0.22)")
             ylab = y or x
     fig.update_layout(showlegend=bool(color))
     return _layout(fig, spec["title"], x, ylab)

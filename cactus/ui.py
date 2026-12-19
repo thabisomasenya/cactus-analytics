@@ -13,7 +13,7 @@ INK = "#1c1c1e"
 MUTED = "#8e8e93"
 FAINT = "#c7c7cc"
 SURFACE = "#ffffff"
-CANVAS = "#f2f2f5"
+CANVAS = "#ede3d3"
 
 CSS = f"""
 <style>
@@ -52,12 +52,12 @@ div[class*="st-key-card"] {{
 
 /* chips and badges */
 .chips {{ display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 4px; }}
-.chip {{ background: #ececef; color: #3a3a3c; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; }}
+.chip {{ background: #f3ede3; color: #3a3a3c; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; }}
 .badge {{ display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px;
   font-size: 13px; font-weight: 600; white-space: nowrap; }}
 .badge.good {{ background: #e6f6ec; color: #1e8e4e; }}
 .badge.warn {{ background: #fdf3e1; color: #a1640b; }}
-.badge.info {{ background: #ececef; color: #3a3a3c; }}
+.badge.info {{ background: #f3ede3; color: #3a3a3c; }}
 .badge.dark {{ background: var(--ink); color: #fff; }}
 .badge .dot {{ width: 8px; height: 8px; border-radius: 50%; background: currentColor; }}
 
@@ -66,13 +66,13 @@ div[class*="st-key-card"] {{
 .pill {{ border-radius: 12px; padding: 9px 10px; font-size: 12px; font-weight: 600; text-align: center;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
 .pill.clean {{ background: var(--ink); color: #fff; }}
-.pill.fixed {{ background: #ececef; color: #3a3a3c; border: 1px solid #dcdce0; }}
+.pill.fixed {{ background: #f3ede3; color: #3a3a3c; border: 1px solid #e3d8c6; }}
 .pill.flag {{ background: #fff; color: #3a3a3c; border: 1.5px dashed #a1a1a6; }}
 .legend {{ display: flex; gap: 16px; color: var(--muted); font-size: 12px; margin-top: 12px; }}
 .legend span::before {{ content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px;
   margin-right: 6px; vertical-align: -2px; }}
 .legend .l-clean::before {{ background: var(--ink); }}
-.legend .l-fixed::before {{ background: #ececef; border: 1px solid #dcdce0; }}
+.legend .l-fixed::before {{ background: #f3ede3; border: 1px solid #e3d8c6; }}
 .legend .l-flag::before {{ border: 1.5px dashed #a1a1a6; }}
 
 /* whiteboard */
@@ -92,7 +92,7 @@ button[data-testid="stBaseButton-secondary"], button[data-testid="stBaseButton-p
 .stButton > button p, div[data-testid="stDownloadButton"] > button p {{ color: #fff !important; }}
 
 /* tabs as a segmented pill control */
-div[data-testid="stTabs"] [role="tablist"] {{ background: #e5e5ea; border-radius: 999px; padding: 4px; gap: 4px;
+div[data-testid="stTabs"] [role="tablist"] {{ background: #e2d6c2; border-radius: 999px; padding: 4px; gap: 4px;
   width: fit-content; border: none !important; box-shadow: none !important; }}
 div[data-testid="stTabs"] [role="tab"] {{ border-radius: 999px !important; padding: 8px 20px !important; height: auto !important;
   border: none !important; }}
@@ -102,12 +102,12 @@ div[data-testid="stTabs"] [role="tablist"]::after, div[data-testid="stTabs"] [ro
 div[data-baseweb="tab-highlight"], div[data-baseweb="tab-border"], div[data-testid="stTabs"] .react-aria-SelectionIndicator {{ display: none !important; }}
 
 /* uploader, chat, inputs */
-section[data-testid="stFileUploaderDropzone"] {{ background: #f7f7f9; border: 1.5px dashed #d1d1d6; border-radius: 18px; }}
+section[data-testid="stFileUploaderDropzone"] {{ background: #faf6ef; border: 1.5px dashed #d8ccb9; border-radius: 18px; }}
 div[data-testid="stChatMessage"] {{ background: var(--surface); border-radius: 20px; padding: 14px 18px;
   box-shadow: var(--shadow); }}
 div[data-testid="stChatInput"] > div {{ border-radius: 999px !important; }}
-div[data-testid="stExpander"] details {{ border-radius: 14px; border-color: #e5e5ea; }}
-section[data-testid="stSidebar"] {{ background: #fafafc; }}
+div[data-testid="stExpander"] details {{ border-radius: 14px; border-color: #e2d6c2; }}
+section[data-testid="stSidebar"] {{ background: #f5efe5; }}
 div[data-testid="stDataFrame"] {{ border-radius: 14px; overflow: hidden; }}
 h1, h2, h3 {{ letter-spacing: -.01em; }}
 </style>
