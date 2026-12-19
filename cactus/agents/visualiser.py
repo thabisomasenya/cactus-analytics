@@ -64,8 +64,12 @@ SYSTEM = (
     "chart say in one sentence what question it answers."
 )
 
-# Validated categorical palette (light mode), applied in fixed order.
+# Monochrome look: one dark ink for emphasis, greys for everything else. Up to three series get
+# clearly separated lightness steps; more fall back to a validated colour palette.
+INK, MID, LIGHT = "#1c1c1e", "#8e8e93", "#d1d1d6"
+SERIES = [INK, MID, LIGHT]
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", Roboto, sans-serif'
 
 
 def run(ws: Workspace, board: Whiteboard, llm: LLM | None, profile: dict[str, Any]) -> list[dict[str, Any]]:
@@ -135,17 +139,21 @@ def spec_to_sql(spec: dict[str, Any], columns: set[str]) -> str:
 
 def _layout(fig: go.Figure, title: str, xlab: str, ylab: str) -> go.Figure:
     fig.update_layout(
-        title={"text": title, "font": {"size": 15, "color": "#191919"}},
-        template="simple_white",
-        font={"color": "#191919"},
-        margin={"l": 50, "r": 20, "t": 50, "b": 50},
-        height=360,
+        title={"text": f"<b>{title}</b>", "font": {"size": 16, "color": INK}, "x": 0.02, "y": 0.95},
+        font={"family": FONT, "color": INK, "size": 13},
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        margin={"l": 10, "r": 10, "t": 56, "b": 10},
+        height=340,
         hovermode="closest",
-        legend={"orientation": "h", "y": -0.2},
-        bargap=0.25,
+        hoverlabel={"bgcolor": INK, "font": {"color": "#ffffff", "family": FONT}, "bordercolor": INK},
+        legend={"orientation": "h", "y": -0.18, "font": {"color": "#3a3a3c"}},
+        bargap=0.3,
     )
-    fig.update_xaxes(title=xlab, showgrid=False, linecolor="#c9c9c9", tickfont={"color": "#666666"})
-    fig.update_yaxes(title=ylab, gridcolor="#eeeeee", linecolor="#c9c9c9", tickfont={"color": "#666666"})
+    fig.update_xaxes(title={"text": xlab, "font": {"color": MID, "size": 12}}, showgrid=False, showline=False,
+                     ticks="", tickfont={"color": MID}, automargin=True)
+    fig.update_yaxes(title={"text": ylab, "font": {"color": MID, "size": 12}}, showgrid=True, gridcolor="#ededf0",
+                     zeroline=False, showline=False, ticks="", tickfont={"color": MID}, automargin=True)
     return fig
 
 
@@ -158,24 +166,39 @@ def build_figure(spec: dict[str, Any], data: pd.DataFrame) -> go.Figure:
     ylab = "count" if agg == "count" or not y else f"{agg} of {y}"
 
     groups = [(None, data)] if not color else list(data.groupby(color, sort=True))[:8]
+    colors = SERIES if len(groups) <= 3 else PALETTE
     for i, (name, part) in enumerate(groups):
-        c = PALETTE[i % len(PALETTE)]
+        c = colors[i % len(colors)]
         label = str(name) if name is not None else (ylab if chart in ("bar", "line") else (y or x))
         if chart == "bar":
-            fig.add_bar(x=part[x].astype(str) if not spec.get("time_grain") else part[x], y=part["value"],
-                        name=label, marker={"color": c, "cornerradius": 4})
+            xs = part[x].astype(str) if not spec.get("time_grain") else part[x]
+            if color is None:
+                # Grey bars with the leader in dark ink, labelled with its value.
+                lead = part["value"].idxmax() if len(part) else None
+                fills = [INK if idx == lead else LIGHT for idx in part.index]
+            else:
+                fills = c
+            fig.add_bar(x=xs, y=part["value"], name=label, marker={"color": fills, "cornerradius": 8},
+                        text=part["value"], texttemplate="%{text:.3s}", textposition="outside",
+                        textfont={"color": "#3a3a3c", "size": 12}, cliponaxis=False)
         elif chart == "line":
-            fig.add_scatter(x=part[x], y=part["value"], mode="lines+markers", name=label,
-                            line={"color": c, "width": 2}, marker={"size": 8})
+            fill = "tozeroy" if color is None else None
+            fig.add_scatter(x=part[x], y=part["value"], mode="lines+markers", name=label, fill=fill,
+                            fillcolor="rgba(142,142,147,0.22)", line={"color": c, "width": 2.5, "shape": "spline",
+                                                                       "smoothing": 0.6},
+                            marker={"size": 8, "color": c, "line": {"color": "#ffffff", "width": 2}})
         elif chart == "histogram":
-            fig.add_histogram(x=part[x], name=label, marker={"color": c, "line": {"color": "#ffffff", "width": 2}})
+            fig.add_histogram(x=part[x], name=label, marker={"color": MID if color is None else c,
+                                                             "line": {"color": "#ffffff", "width": 2},
+                                                             "cornerradius": 6})
             ylab = "count"
         elif chart == "scatter":
             fig.add_scatter(x=part[x], y=part[y], mode="markers", name=label,
-                            marker={"color": c, "size": 8, "line": {"color": "#ffffff", "width": 1}})
+                            marker={"color": c, "size": 9, "opacity": 0.75, "line": {"color": "#ffffff", "width": 1.5}})
             ylab = y
         elif chart == "box":
-            fig.add_box(x=part[x] if y else None, y=part[y] if y else part[x], name=label, marker={"color": c})
+            fig.add_box(x=part[x] if y else None, y=part[y] if y else part[x], name=label,
+                        marker={"color": c}, line={"color": c}, fillcolor="rgba(142,142,147,0.18)")
             ylab = y or x
     fig.update_layout(showlegend=bool(color))
     return _layout(fig, spec["title"], x, ylab)
