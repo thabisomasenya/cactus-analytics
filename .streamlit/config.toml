@@ -1,8 +1,8 @@
 [theme]
 base = "light"
 primaryColor = "#1c1c1e"
-backgroundColor = "#ede3d3"
-secondaryBackgroundColor = "#ffffff"
+backgroundColor = "#e9eae7"
+secondaryBackgroundColor = "#f4f5f3"
 textColor = "#1c1c1e"
 # Claude-style pairing with free Google Fonts: a book serif for headings, a clean sans for everything else.
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"

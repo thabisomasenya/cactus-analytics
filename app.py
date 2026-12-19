@@ -18,11 +18,12 @@ from cactus.engine import SQLError, Workspace
 from cactus.llm import LLMError
 from cactus.whiteboard import Entry
 
-st.set_page_config(page_title="Cactus Analytics", page_icon="🌵", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Cactus Analytics", page_icon=":material/analytics:", layout="wide", initial_sidebar_state="collapsed")
 st.markdown(ui.CSS, unsafe_allow_html=True)
 
-AGENT_ICONS = {"Orchestrator": "🧭", "Profiler": "🔎", "Cleaner": "🧹", "Auditor": "🛡️", "Visualiser": "📊",
-               "Analyst": "💬"}
+# Plain black-and-white Material icons for the agents.
+AGENT_ICONS = {"Orchestrator": ":material/hub:", "Profiler": ":material/search:", "Cleaner": ":material/cleaning_services:",
+               "Auditor": ":material/verified_user:", "Visualiser": ":material/bar_chart:", "Analyst": ":material/chat_bubble:"}
 KIND_BADGE = {"warning": ("Needs attention", "warn"), "finding": ("Finding", "good"),
               "question": ("Question", "info"), "answer": ("Answer", "dark")}
 SAMPLE = "sample_data/solar_sales_messy.csv"
@@ -54,7 +55,7 @@ def render_entry(e: Entry) -> None:
         badge = ui.badge(*KIND_BADGE[e.kind]) if e.kind in KIND_BADGE else ""
         st.markdown(
             f'<div class="wb-head"><span class="wb-num">#{e.id}</span>'
-            f'{ui.badge(AGENT_ICONS.get(e.agent, "•") + " " + e.agent, "info")}{badge}</div>'
+            f'{ui.badge(e.agent, "info")}{badge}</div>'
             f'<div class="wb-action">{escape(e.action)}</div><div class="wb-why">{escape(e.why)}</div>'
             + (f'<div class="wb-detail">{escape(e.detail)}</div>' if e.detail and e.kind != "answer" else ""),
             unsafe_allow_html=True)
@@ -120,13 +121,47 @@ def load(data: bytes, name: str) -> None:
     st.rerun()
 
 
-def header() -> None:
-    left, right = st.columns([4, 1.4], vertical_alignment="center")
+def anchor(name: str) -> None:
+    st.markdown(f'<div id="{name}" style="position:relative;top:-16px"></div>', unsafe_allow_html=True)
+
+
+def status_title() -> str:
+    free = free_llm.detect()
+    if config.llm_enabled():
+        return "Claude agents"
+    return f"Free model: {free.provider}" if free else "Offline mode: rule-based agents"
+
+
+def upload_popover(label: str, key: str) -> None:
+    with st.popover(label, key=key):
+        file = st.file_uploader("Upload", type=["csv", "txt", "xlsx", "xls", "json", "parquet"],
+                                label_visibility="collapsed", key=f"{key}-file")
+        if file is not None and st.session_state.get("loaded_name") != file.name:
+            load(file.getvalue(), file.name)
+        if st.button("Use the sample file", width="stretch", key=f"{key}-sample"):
+            with open(SAMPLE, "rb") as f:
+                load(f.read(), "solar_sales_messy.csv")
+
+
+def header(s: orchestrator.Session | None) -> None:
+    st.markdown(ui.rail("overview", status_title()), unsafe_allow_html=True)
+    anchor("overview")
+    left, right = st.columns([3, 2], vertical_alignment="center")
     with left:
-        st.markdown('<div class="eyebrow">🌵 Cactus Analytics</div>'
-                    '<div class="title-xl" style="font-size:34px">Your data team</div>', unsafe_allow_html=True)
-    with right:
-        st.markdown(f'<div style="text-align:right">{provider_badge()}</div>', unsafe_allow_html=True)
+        sub = "Cactus Analytics" if not s else \
+            f"Cactus Analytics · {s.workspace.name.replace('_', ' ').title()}"
+        st.markdown(f'<div class="page-title">Overview</div><div class="eyebrow">{escape(sub)}</div>',
+                    unsafe_allow_html=True)
+    with right, st.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center",
+                             key="round-head"):
+        st.markdown(provider_badge(), unsafe_allow_html=True)
+        if s:
+            st.markdown('<a class="pill-link" href="#workspace" target="_self">Ask a question</a>',
+                        unsafe_allow_html=True)
+            upload_popover("＋", "round-upload")
+            st.download_button("⤓", s.workspace.df("clean").to_csv(index=False), key="round-csv",
+                               file_name=f"{s.workspace.name}_clean.csv", mime="text/csv",
+                               help="Download the cleaned CSV")
     st.write("")
 
 
@@ -139,10 +174,10 @@ def welcome() -> None:
                         '<div class="title-xl">Upload a file</div>'
                         '<div class="subtitle">CSV, Excel, JSON or Parquet. The agents work out what it is, clean it, '
                         'check it, chart it, and write every decision on the whiteboard.</div>'
-                        + ui.chips(["🔎 Profile", "🧹 Clean", "🛡️ Audit", "📊 Chart", "💬 Ask"]),
+                        + ui.chips(["Profile", "Clean", "Audit", "Chart", "Ask"]),
                         unsafe_allow_html=True)
             st.write("")
-            if st.button("▶  Try the sample sales file", width="stretch"):
+            if st.button("Try the sample sales file", icon=":material/play_arrow:", width="stretch"):
                 with open(SAMPLE, "rb") as f:
                     load(f.read(), "solar_sales_messy.csv")
         with b:
@@ -168,107 +203,203 @@ def q(col: str) -> str:
     return '"' + col.replace('"', '""') + '"'
 
 
-def hero(s: orchestrator.Session) -> None:
-    p = s.profile
-    warnings = sum(1 for e in s.board.entries if e.kind == "warning")
-    status = ui.badge("Checked", "good", dot=True) if not warnings else ui.badge(f"{warnings} notes to review", "warn", dot=True)
-    with card():
-        a, b = st.columns([2.2, 1], gap="large", vertical_alignment="bottom")
-        with a:
-            st.markdown(
-                f'<div class="row"><span class="eyebrow">Dataset</span>{status}</div>'
-                f'<div class="title-xl">{escape(s.workspace.name.replace("_", " ").title())}</div>'
-                f'<div class="subtitle">{escape(p["dataset_type"].capitalize())} · one row = {escape(p["row_grain"])}</div>'
-                + ui.chips([f"▤ {s.cleaning['rows_before']:,} → {s.cleaning['rows_after']:,} rows",
-                            f"▦ {len(s.workspace.schema('clean'))} columns",
-                            f"⚑ {len(p['issues'])} issues found"]),
-                unsafe_allow_html=True)
-        with b:
-            with st.popover("⤒  Upload another file", width="stretch"):
-                file = st.file_uploader("Upload", type=["csv", "txt", "xlsx", "xls", "json", "parquet"],
-                                        label_visibility="collapsed", key="reupload")
-                if file is not None and st.session_state.get("loaded_name") != file.name:
-                    load(file.getvalue(), file.name)
-                if st.button("Use the sample file", width="stretch"):
-                    with open(SAMPLE, "rb") as f:
-                        load(f.read(), "solar_sales_messy.csv")
-            st.download_button("⤓  Download cleaned CSV", s.workspace.df("clean").to_csv(index=False),
-                               file_name=f"{s.workspace.name}_clean.csv", mime="text/csv", width="stretch")
-
-
-def kpis(s: orchestrator.Session) -> None:
-    ws, m = s.workspace, main_measure(s)
-    clean = ws.df("clean")
+def counts(s: orchestrator.Session) -> dict:
+    clean = s.workspace.df("clean")
     fixes = sum(1 for e in s.board.entries if e.agent in ("Cleaner", "Auditor") and e.kind == "step"
                 and not e.action.startswith(("Wrote", "Saved", "Reconciled", "Read")))
     flagged = int(clean["quality_flags"].notna().sum()) if "quality_flags" in clean else 0
-    cards = []
-    if m:
-        total = clean[m].sum()
-        cards.append(ui.kpi(ui.fmt_value(round(total, 2), m), f"total {m}", "◎",
-                            f"from {int(clean[m].notna().sum()):,} usable rows"))
-    cards.append(ui.kpi(f"{len(clean):,}", "records", "▤", f"{s.cleaning['rows_before'] - len(clean):,} removed"))
-    cards.append(ui.kpi(str(fixes), "fixes applied", "✓", "by the Cleaner and Auditor"))
-    cards.append(ui.kpi(f"{flagged:,}", "rows flagged", "⚑", "kept, marked for review"))
-    for col, html in zip(st.columns(len(cards), gap="medium"), cards):
-        col.markdown(html, unsafe_allow_html=True)
+    return {"rows": len(clean), "removed": s.cleaning["rows_before"] - len(clean), "fixes": fixes,
+            "flagged": flagged, "columns": len(s.workspace.schema("clean")),
+            "warnings": sum(1 for e in s.board.entries if e.kind == "warning")}
+
+
+def kpis(s: orchestrator.Session) -> None:
+    """Top row of widgets: the headline total, data health and flagged rows."""
+    anchor("widgets")
+    m, c = main_measure(s), counts(s)
+    clean = s.workspace.df("clean")
+    a, b, d = st.columns([2, 1, 1], gap="small")
+    with a:
+        if m:
+            usable = int(clean[m].notna().sum())
+            total = ui.fmt_value(round(clean[m].sum(), 2), m)
+            prefix, num = (total[0], total[1:]) if total.startswith("R") else ("", total)
+            big = (f'<span class="u" style="margin:0 4px 0 0">{prefix}</span>' if prefix else "") + escape(num)
+            head = f'<div class="k">Total {escape(m)}</div><div class="big">{big}</div>'
+            ring_html = ui.ring(usable / c["rows"] if c["rows"] else 0, f"{usable}", "usable rows", size=78)
+        else:
+            head = f'<div class="k">Records</div><div class="big">{c["rows"]:,}</div>'
+            ring_html = ""
+        st.markdown(
+            f'<div class="w" style="height:212px"><div class="corner">{ring_html}</div>{head}'
+            f'<div class="stats3"><div><div class="k">Records</div><div class="v">{c["rows"]:,}<small>rows</small></div></div>'
+            f'<div><div class="k">Removed</div><div class="v">{c["removed"]:,}<small>rows</small></div></div>'
+            f'<div><div class="k">Fixes applied</div><div class="v">{c["fixes"]}<small>steps</small></div></div></div></div>',
+            unsafe_allow_html=True)
+    clean_rows = c["rows"] - c["flagged"]
+    pct = clean_rows / c["rows"] if c["rows"] else 0
+    with b:
+        st.markdown(
+            f'<div class="w dark" style="height:212px"><div class="k">Data health</div>'
+            f'<div class="corner">{ui.ring(pct, "✓", "", size=64, track="#3a3a3c", color=ui.LIME, width=6)}</div>'
+            f'<div class="big" style="margin-top:44px;color:{ui.LIME}">{pct * 100:.0f}<span class="u">%</span></div>'
+            f'<div class="k" style="margin-top:6px">{clean_rows:,} of {c["rows"]:,} rows clean</div></div>',
+            unsafe_allow_html=True)
+    share = c["flagged"] / c["rows"] if c["rows"] else 0
+    with d:
+        st.markdown(
+            f'<div class="w" style="height:212px"><div class="k">Rows flagged</div>'
+            f'<div class="big md" style="margin-top:6px">'
+            f'{c["flagged"]:,}<span class="u">rows · {share * 100:.0f}%</span></div>'
+            f'{ui.meter(share)}<div class="k">Kept, and marked for review</div></div>', unsafe_allow_html=True)
     st.write("")
 
 
-def overview_cards(s: orchestrator.Session) -> None:
+def agents_widget(s: orchestrator.Session) -> None:
+    agents = [a for a in AGENT_ICONS if a != "Orchestrator"]
+    notes = {a: [e for e in s.board.entries if e.agent == a] for a in agents}
+    pick = st.session_state.get("agent_pick", "Auditor" if notes.get("Auditor") else agents[0])
+    with st.container(border=True, key="card-agents", height=372):
+        st.markdown('<div class="wk">Your agents</div>', unsafe_allow_html=True)
+        with st.container(horizontal=True, gap=None, wrap=False, key="agentrow"):
+            for a in agents:
+                key = f"agent-on-{a}" if a == pick else f"agent-{a}"
+                if st.button(AGENT_ICONS[a], key=key, help=a):
+                    st.session_state.agent_pick = a
+                    st.rerun()
+        mine = notes.get(pick, [])
+        warn = sum(1 for e in mine if e.kind == "warning")
+        last = next((e for e in reversed(mine) if e.kind == "warning"), mine[-1] if mine else None)
+        st.markdown(
+            f'<div class="big md" style="margin-top:8px">{escape(pick)}</div>'
+            f'<div class="k" style="margin:2px 0 10px">{len(mine)} notes'
+            + (f' · <span style="color:{ui.ORANGE}">{warn} need attention</span>' if warn else "") + '</div>'
+            + (f'<div class="note"><b>Latest:</b> {escape(last.action)}</div>'
+               f'<div class="note" style="color:#8a8a8e">{escape(last.why if len(last.why) <= 140 else last.why[:137] + "...")}</div>' if last else
+               '<div class="note">No notes yet. Ask a question to wake the Analyst.</div>'),
+            unsafe_allow_html=True)
+
+
+def _dark_fig(fig):
+    """Restyle a chart for a dark tile: lime line and leader, grey bars, light axes."""
+    for tr in fig.data:
+        if tr.type == "scatter":
+            tr.update(line={"color": ui.LIME, "width": 2.5}, fillcolor="rgba(200,240,60,0.12)",
+                      marker={"color": ui.LIME, "size": 8, "line": {"color": ui.INK, "width": 2}})
+        elif tr.type == "bar":
+            vals = list(tr.y)
+            lead = vals.index(max(vals)) if vals else -1
+            tr.update(marker={"color": [ui.LIME if i == lead else "#48484a" for i in range(len(vals))],
+                              "cornerradius": 8}, textfont={"color": "#ffffff"})
+    fig.update_layout(height=230, margin={"t": 24, "b": 0, "l": 0, "r": 0}, font={"color": "#ffffff"},
+                      hoverlabel={"bgcolor": "#ffffff", "font": {"color": ui.INK}})
+    fig.update_xaxes(title=None, tickfont={"color": "#a1a1a6"})
+    fig.update_yaxes(title=None, tickfont={"color": "#a1a1a6"}, gridcolor="#3a3a3c")
+    return fig
+
+
+def chart_widget(s: orchestrator.Session) -> None:
     ws, m = s.workspace, main_measure(s)
     types = {c["column"]: c["type"] for c in ws.schema("clean")}
     roles = {c["column"]: c["role"] for c in s.profile["columns"]}
     dates = [c for c, t in types.items() if "DATE" in t or "TIMESTAMP" in t]
     cats = [c for c in types if roles.get(c) in ("location", "category") and c not in dates]
     cats.sort(key=lambda c: roles.get(c) != "location")
-    left, right = st.columns(2, gap="medium")
-    if m and dates:
+    with st.container(key="wdark-chart", height=372):
+        if not m:
+            st.markdown('<div class="wdk">No numeric measure found to chart.</div>', unsafe_allow_html=True)
+            return
+        views = (["Per month"] if dates else []) + [f"By {c}" for c in cats[:4]]
+        top, pickcol = st.columns([1.3, 1], vertical_alignment="center")
+        top.markdown(f'<div class="wdk">{escape(m)}</div><div class="serif" style="font-size:22px;font-weight:600">'
+                     'What the Visualiser found</div>', unsafe_allow_html=True)
+        if not views:
+            return
+        view = pickcol.selectbox("View", views, label_visibility="collapsed", key="gview")
         try:
-            df = ws.query(f"SELECT DATE_TRUNC('month', CAST({q(dates[0])} AS TIMESTAMP)) AS period, SUM({q(m)}) AS value "
-                          f"FROM clean WHERE {q(dates[0])} IS NOT NULL GROUP BY 1 ORDER BY 1", limit=60)
-            if len(df) >= 2:
-                with left, card():
-                    best = df.loc[df["value"].idxmax()]
-                    st.markdown(f'<div class="row"><span class="eyebrow">📈 Trend · per month</span>'
-                                f'{ui.badge("Best: " + pd.Timestamp(best["period"]).strftime("%b %Y"), "info")}</div>'
-                                f'<div class="kpi-value" style="text-align:left">{escape(ui.fmt_value(round(best["value"], 2), m))}</div>'
-                                f'<div class="kpi-sub">{escape(m)} in the best month</div>', unsafe_allow_html=True)
-                    fig = build_figure({"title": "", "chart": "line", "x": "period", "y": m, "agg": "sum",
-                                        "color": None, "time_grain": "month"}, df)
-                    fig.update_layout(height=220, margin={"t": 10, "b": 0, "l": 0, "r": 0})
-                    fig.update_xaxes(title=None)
-                    fig.update_yaxes(title=None)
-                    st.plotly_chart(fig, width="stretch", key="trend-card", config={"displayModeBar": False})
-        except SQLError:
-            pass
-    if m and cats:
-        c = cats[0]
-        try:
-            df = ws.query(f"SELECT {q(c)}, SUM({q(m)}) AS value FROM clean WHERE {q(c)} IS NOT NULL "
-                          f"GROUP BY 1 ORDER BY 2 DESC LIMIT 8")
-            if len(df) >= 2:
-                share = df["value"].iloc[0] / df["value"].sum() * 100
-                caveat = next((line for line in (s.profile.get("audit") or {}).get("sensitivity", [])
-                               if f"leading {c} changes" in line), "")
-                tag = ui.badge("Leader changes without flagged rows", "warn") if caveat else \
-                    ui.badge(f"{share:.0f}% of total", "good")
-                with right, card():
-                    st.markdown(f'<div class="row"><span class="eyebrow">🏆 Top {escape(c)}</span>{tag}</div>'
-                                f'<div class="kpi-value" style="text-align:left">{escape(str(df[c].iloc[0]))}</div>'
-                                f'<div class="kpi-sub">{escape(ui.fmt_value(round(df["value"].iloc[0], 2), m))} {escape(m)}'
-                                f' · {share:.0f}% of total</div>'
-                                + (f'<div class="kpi-sub" style="color:#a1640b">{escape(caveat)}</div>' if caveat else ""),
-                                unsafe_allow_html=True)
-                    fig = build_figure({"title": "", "chart": "bar", "x": c, "y": m, "agg": "sum", "color": None}, df)
-                    fig.update_layout(height=220, margin={"t": 24, "b": 0, "l": 0, "r": 0})
-                    fig.update_xaxes(title=None)
-                    fig.update_yaxes(title=None, showticklabels=False, showgrid=False)
-                    st.plotly_chart(fig, width="stretch", key="top-card", config={"displayModeBar": False})
-        except SQLError:
-            pass
+            if view == "Per month":
+                df = ws.query(f"SELECT DATE_TRUNC('month', CAST({q(dates[0])} AS TIMESTAMP)) AS period, "
+                              f"SUM({q(m)}) AS value FROM clean WHERE {q(dates[0])} IS NOT NULL GROUP BY 1 ORDER BY 1",
+                              limit=60)
+                fig = build_figure({"title": "", "chart": "line", "x": "period", "y": m, "agg": "sum",
+                                    "color": None, "time_grain": "month"}, df)
+            else:
+                c = view[3:]
+                df = ws.query(f"SELECT {q(c)}, SUM({q(m)}) AS value FROM clean WHERE {q(c)} IS NOT NULL "
+                              f"GROUP BY 1 ORDER BY 2 DESC LIMIT 8")
+                fig = build_figure({"title": "", "chart": "bar", "x": c, "y": m, "agg": "sum", "color": None}, df)
+        except (SQLError, ValueError, IndexError):
+            st.markdown('<div class="wdk">This view could not be drawn.</div>', unsafe_allow_html=True)
+            return
+        st.plotly_chart(_dark_fig(fig), width="stretch", key="gchart", config={"displayModeBar": False})
 
-    # Column health, one pill per column
+
+def leader_widget(s: orchestrator.Session) -> None:
+    ws, m = s.workspace, main_measure(s)
+    types = {c["column"]: c["type"] for c in ws.schema("clean")}
+    roles = {c["column"]: c["role"] for c in s.profile["columns"]}
+    cats = [c for c in types if roles.get(c) in ("location", "category") and "DATE" not in types[c]]
+    cats.sort(key=lambda c: roles.get(c) != "location")
+    if not (m and cats):
+        st.markdown('<div class="w" style="height:372px"><div class="k">Top group</div>'
+                    '<div class="note">No category column to compare.</div></div>', unsafe_allow_html=True)
+        return
+    c = cats[0]
+    try:
+        df = ws.query(f"SELECT {q(c)}, SUM({q(m)}) AS value FROM clean WHERE {q(c)} IS NOT NULL "
+                      f"GROUP BY 1 ORDER BY 2 DESC LIMIT 5")
+    except SQLError:
+        return
+    if df.empty:
+        return
+    total = df["value"].sum()
+    share = df["value"].iloc[0] / total * 100 if total else 0
+    caveat = next((line for line in (s.profile.get("audit") or {}).get("sensitivity", [])
+                   if f"leading {c} changes" in line), "")
+    top_v = df["value"].max()
+    bars = "".join(
+        f'<div class="hbar{" lead" if i == 0 else ""}"><span class="nm">{escape(str(r[c]))}</span>'
+        f'<span class="t"><i style="width:{(r["value"] / top_v * 100) if top_v else 0:.0f}%"></i></span>'
+        f'<span class="n">{escape(ui.fmt_value(round(r["value"]), m).split(".")[0])}</span></div>'
+        for i, r in df.iterrows())
+    st.markdown(
+        f'<div class="w" style="height:372px"><div class="corner"><a class="arrow" href="#workspace" target="_self">↗</a></div>'
+        f'<div class="k">Top {escape(c)}</div><div class="big md" style="margin-top:6px">{escape(str(df[c].iloc[0]))}</div>'
+        f'<div class="k" style="margin:4px 0 12px">{share:.0f}% of the top {len(df)}</div>{bars}'
+        + (f'<div class="caveat">{escape(caveat)}</div>' if caveat else "") + "</div>",
+        unsafe_allow_html=True)
+
+
+def team_row(s: orchestrator.Session) -> None:
+    a, b, c = st.columns([1, 2, 1], gap="small")
+    with a:
+        agents_widget(s)
+    with b:
+        chart_widget(s)
+    with c:
+        leader_widget(s)
+    st.write("")
+
+
+def activity_widget(s: orchestrator.Session) -> None:
+    cls = {"finding": "find", "warning": "warn", "question": "qa", "answer": "qa"}
+    entries = s.board.entries[-36:]
+    dots = "".join(f'<span class="{cls.get(e.kind, "")}" title="{escape(e.agent + ": " + e.action)}">{e.id}</span>'
+                   for e in entries)
+    warns = sum(1 for e in s.board.entries if e.kind == "warning")
+    st.markdown(
+        f'<div class="w dark" style="height:330px"><div class="row"><div><div class="k">Whiteboard</div>'
+        f'<div class="serif" style="font-size:24px;font-weight:600">Agent activity</div></div>'
+        f'<span class="badge dark">{len(s.board.entries)} notes · {warns} to review</span></div>'
+        f'<div class="dots">{dots}</div><div class="row"><div class="dlegend"><span><i></i>step</span>'
+        f'<span><i class="find"></i>finding</span><span><i class="warn"></i>needs attention</span>'
+        f'<span><i class="qa"></i>question</span></div>'
+        f'<a class="pill-link lime" href="#workspace" target="_self">Open whiteboard ↗</a></div></div>',
+        unsafe_allow_html=True)
+
+
+def health_widget(s: orchestrator.Session) -> None:
+    ws = s.workspace
     touched = " ".join(f"{e.action} {e.detail}" for e in s.board.entries if e.agent in ("Cleaner", "Auditor"))
     clean = ws.df("clean")
     pills = []
@@ -282,10 +413,21 @@ def overview_cards(s: orchestrator.Session) -> None:
         tip = {"flag": "Some values excluded, missing or flagged", "fixed": "Cleaned by the agents",
                "clean": "No problems found"}[state]
         pills.append((name, state, tip))
-    with card():
-        st.markdown('<div class="row"><span class="eyebrow">Column health</span>'
-                    f'<span class="eyebrow">{sum(1 for p in pills if p[1] == "clean")} of {len(pills)} clean as uploaded</span></div>'
-                    + ui.health(pills), unsafe_allow_html=True)
+    n_clean = sum(1 for p in pills if p[1] == "clean")
+    st.markdown(
+        f'<div class="w" style="height:330px"><div class="corner">'
+        f'{ui.ring(n_clean / len(pills) if pills else 0, f"{n_clean}/{len(pills)}", "clean", size=64)}</div>'
+        f'<div class="k">Column health</div><div class="serif" style="font-size:24px;font-weight:600">'
+        f'Every column, checked</div>' + ui.health(pills) + "</div>", unsafe_allow_html=True)
+
+
+def health_card(s: orchestrator.Session) -> None:
+    anchor("activity")
+    a, b = st.columns([1, 1], gap="small")
+    with a:
+        activity_widget(s)
+    with b:
+        health_widget(s)
     st.write("")
 
 
@@ -294,7 +436,7 @@ def ask_tab(s: orchestrator.Session) -> None:
     if not chat and s.profile.get("suggested_questions"):
         st.markdown(ui.chips(["Try: " + qn for qn in s.profile["suggested_questions"][:3]]), unsafe_allow_html=True)
     for i, turn in enumerate(chat):
-        with st.chat_message(turn["role"], avatar="🧑" if turn["role"] == "user" else "🌵"):
+        with st.chat_message(turn["role"], avatar=":material/person:" if turn["role"] == "user" else ":material/smart_toy:"):
             st.markdown(turn["text"])
             for j, ch in enumerate(turn.get("charts", [])):
                 st.plotly_chart(ch["figure"], width="stretch", key=f"ans-{i}-{j}", config={"displayModeBar": False})
@@ -329,8 +471,8 @@ def whiteboard_tab(s: orchestrator.Session) -> None:
     agents = list(dict.fromkeys(e.agent for e in s.board.entries))
     a, b, c = st.columns([3, 1, 1], vertical_alignment="bottom")
     pick = a.multiselect("Show agents", agents, default=agents)
-    b.download_button("⤓  Markdown", s.board.to_markdown(), "whiteboard.md", width="stretch")
-    c.download_button("⤓  JSON", s.board.to_json(), "whiteboard.json", width="stretch")
+    b.download_button("Markdown", s.board.to_markdown(), "whiteboard.md", icon=":material/download:", width="stretch")
+    c.download_button("JSON", s.board.to_json(), "whiteboard.json", icon=":material/download:", width="stretch")
     cols = st.columns(2, gap="medium")
     shown = [e for e in s.board.entries if e.agent in pick]
     for i, e in enumerate(shown):
@@ -349,15 +491,17 @@ def data_tab(s: orchestrator.Session) -> None:
 
 def main() -> None:
     sidebar()
-    header()
     s = st.session_state.get("session")
+    header(s)
     if not s:
         welcome()
         return
-    hero(s)
     kpis(s)
-    overview_cards(s)
-    t1, t2, t3, t4 = st.tabs(["💬  Ask", "📊  Charts", "🧠  Whiteboard", "🔎  Data"])
+    team_row(s)
+    health_card(s)
+    anchor("workspace")
+    t1, t2, t3, t4 = st.tabs([":material/chat_bubble: Ask", ":material/bar_chart: Charts",
+                                  ":material/edit_note: Whiteboard", ":material/table_view: Data"])
     with t1:
         ask_tab(s)
     with t2:

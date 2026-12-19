@@ -64,9 +64,9 @@ SYSTEM = (
     "chart say in one sentence what question it answers."
 )
 
-# Monochrome look: one dark ink for emphasis, greys for everything else. Up to three series get
+# Dark ink for emphasis, greys for everything else, a lime fill under trend lines. Up to three series get
 # clearly separated lightness steps; more fall back to a validated colour palette.
-INK, MID, LIGHT = "#1c1c1e", "#8e8e93", "#d8cfc2"
+INK, MID, LIGHT = "#1c1c1e", "#8e8e93", "#d1d1d6"
 SERIES = [INK, MID, LIGHT]
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 FONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
@@ -184,7 +184,7 @@ def build_figure(spec: dict[str, Any], data: pd.DataFrame) -> go.Figure:
         elif chart == "line":
             fill = "tozeroy" if color is None else None
             fig.add_scatter(x=part[x], y=part["value"], mode="lines+markers", name=label, fill=fill,
-                            fillcolor="rgba(184,160,124,0.28)", line={"color": c, "width": 2.5, "shape": "spline",
+                            fillcolor="rgba(200,240,60,0.30)", line={"color": c, "width": 2.5, "shape": "spline",
                                                                        "smoothing": 0.6},
                             marker={"size": 8, "color": c, "line": {"color": "#ffffff", "width": 2}})
         elif chart == "histogram":
@@ -198,7 +198,7 @@ def build_figure(spec: dict[str, Any], data: pd.DataFrame) -> go.Figure:
             ylab = y
         elif chart == "box":
             fig.add_box(x=part[x] if y else None, y=part[y] if y else part[x], name=label,
-                        marker={"color": c}, line={"color": c}, fillcolor="rgba(184,160,124,0.22)")
+                        marker={"color": c}, line={"color": c}, fillcolor="rgba(200,240,60,0.25)")
             ylab = y or x
     fig.update_layout(showlegend=bool(color))
     return _layout(fig, spec["title"], x, ylab)
