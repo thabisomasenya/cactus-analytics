@@ -22,7 +22,11 @@ CSS = f"""
   --radius: 22px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
 }}
 html, body, [class*="css"], .stApp {{
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}}
+/* headings and big numbers in a book serif, as in Claude */
+.title-xl, .kpi-value, .wb-action, h1, h2, h3 {{
+  font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif !important;
 }}
 .stApp {{ background: var(--canvas); }}
 .block-container {{ max-width: 1360px; padding-top: 2.2rem; padding-bottom: 4rem; }}
@@ -38,10 +42,10 @@ div[class*="st-key-card"] {{
   border: 1px solid rgba(0,0,0,.04); padding: 22px 24px; height: 100%; }}
 .card.center {{ text-align: center; }}
 .eyebrow {{ color: var(--muted); font-size: 14px; font-weight: 500; }}
-.title-xl {{ font-size: 44px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.1; margin: 6px 0 4px; }}
+.title-xl {{ font-size: 44px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); line-height: 1.1; margin: 6px 0 4px; }}
 .subtitle {{ color: #a1a1a6; font-size: 15px; }}
 .kpi-icon {{ font-size: 18px; color: var(--muted); filter: grayscale(1); opacity: .8; }}
-.kpi-value {{ font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); margin: 8px 0 2px; }}
+.kpi-value {{ font-size: 36px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); margin: 8px 0 2px; }}
 .kpi-label {{ color: #3a3a3c; font-size: 14px; font-weight: 600; }}
 .kpi-sub {{ color: var(--muted); font-size: 12px; margin-top: 2px; }}
 .row {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; }}
@@ -74,7 +78,7 @@ div[class*="st-key-card"] {{
 /* whiteboard */
 .wb-head {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
 .wb-num {{ color: var(--muted); font-size: 13px; font-weight: 600; }}
-.wb-action {{ font-size: 16px; font-weight: 700; color: var(--ink); margin: 8px 0 2px; }}
+.wb-action {{ font-size: 18px; font-weight: 600; color: var(--ink); margin: 8px 0 2px; }}
 .wb-why {{ color: #6e6e73; font-size: 14px; }}
 .wb-detail {{ color: #3a3a3c; font-size: 14px; margin-top: 6px; }}
 

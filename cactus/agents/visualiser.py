@@ -69,7 +69,7 @@ SYSTEM = (
 INK, MID, LIGHT = "#1c1c1e", "#8e8e93", "#d1d1d6"
 SERIES = [INK, MID, LIGHT]
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", Roboto, sans-serif'
+FONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
 
 
 def run(ws: Workspace, board: Whiteboard, llm: LLM | None, profile: dict[str, Any]) -> list[dict[str, Any]]:

@@ -4,7 +4,9 @@ primaryColor = "#1c1c1e"
 backgroundColor = "#f2f2f5"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#1c1c1e"
-font = "sans serif"
+# Claude-style pairing with free Google Fonts: a book serif for headings, a clean sans for everything else.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap, serif"
 baseRadius = "1rem"
 
 [client]
