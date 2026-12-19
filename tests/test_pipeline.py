@@ -126,11 +126,13 @@ def claude_session():
 def test_claude_mode_wiring():
     s, fake = claude_session()
     # Every call uses the configured model and effort, structured outputs for planning, and the fallback beta.
+    models = [c["model"] for c in fake.calls]
+    assert models == ["claude-sonnet-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
     for call in fake.calls:
-        assert call["model"] == "claude-opus-5-5"
         assert call["output_config"]["effort"] in ("low", "medium")
-        assert call["fallbacks"] == "default"
         assert "thinking" not in call
+        # Haiku has no server-side refusal fallback, so it is only sent to the others.
+        assert ("fallbacks" in call) == (call["model"] != "claude-haiku-5-5")
     assert fake.calls[0]["output_config"]["format"]["type"] == "json_schema"
     # Hallucinated column dropped; skipped step logged as a warning, not a crash.
     assert "Made Up" not in [c["column"] for c in s.profile["columns"]]
@@ -143,6 +145,7 @@ def test_claude_mode_wiring():
     assert ans.text.startswith("Gauteng") and ans.cited == [5]
     assert ans.queries[0]["rows"][0]["Province"] == "Gauteng"
     analyst_call = fake.calls[-1]
+    assert analyst_call["model"] == "claude-opus-5-5" and analyst_call["output_config"]["effort"] == "medium"
     assert analyst_call["system"][-1]["cache_control"] == {"type": "ephemeral"}
     assert all(t["strict"] for t in analyst_call["tools"])
     # The tool result went back to the model in the same conversation.

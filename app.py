@@ -37,8 +37,9 @@ def sidebar() -> None:
         st.write("A team of agents that profile, clean, chart and answer questions about your data.")
         if config.llm_enabled():
             st.success("Claude agents are on.")
-            st.caption(f"Analyst: {config.ANALYST.model} ({config.ANALYST.effort} effort)  \n"
-                       f"Profiler / Cleaner / Visualiser: {config.PROFILER.model} ({config.PROFILER.effort} effort)")
+            st.caption("  \n".join(f"{name}: {a.model} ({a.effort} effort)" for name, a in [
+                ("Profiler", config.PROFILER), ("Cleaner", config.CLEANER),
+                ("Visualiser", config.VISUALISER), ("Analyst", config.ANALYST)]))
         else:
             st.info("Offline mode: no ANTHROPIC_API_KEY, so rule-based agents run instead. "
                     "Everything works, but questions must be SQL or simple forms like 'total Amount by Province'.")

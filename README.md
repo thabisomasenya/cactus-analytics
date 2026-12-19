@@ -44,8 +44,15 @@ Tests: `pytest` (they use offline mode and a fake Claude client, so they cost no
   pay about a tenth of the input price for them.
 - **Hard caps.** `CACTUS_MAX_ANALYST_STEPS` (default 6) limits queries per question; at most 50 rows go
   back to the model per query.
-- **Per-agent models.** Every agent defaults to `claude-opus-5-5`. Put the routine agents on
-  `claude-haiku-5-5` in `.env` to cut their cost by about 40x; keep the Analyst on Opus for answers.
+- **Per-agent models**, accuracy where it counts:
+
+  | Agent | Default model | Why |
+  |---|---|---|
+  | Analyst | `claude-opus-5-5` (medium effort) | Its answers are what the client sees |
+  | Profiler, Cleaner | `claude-sonnet-5-5` (low effort) | A wrong cleaning step makes every answer wrong, so not the smallest model |
+  | Visualiser | `claude-haiku-5-5` (low effort) | Picking charts is low risk |
+
+  Change any of them in `.env` (`CACTUS_MODEL_ANALYST=...`, or `CACTUS_MODEL=...` for all).
 - **Live cost meter** in the sidebar, per agent.
 
 ## Safety for business data

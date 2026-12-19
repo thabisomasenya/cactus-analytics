@@ -41,19 +41,24 @@ class AgentSettings:
     max_tokens: int
 
 
-def _agent(name: str, effort: str, max_tokens: int) -> AgentSettings:
+def _agent(name: str, model: str, effort: str, max_tokens: int) -> AgentSettings:
     key = name.upper()
     return AgentSettings(
-        model=os.getenv(f"CACTUS_MODEL_{key}", os.getenv("CACTUS_MODEL", DEFAULT_MODEL)),
+        model=os.getenv(f"CACTUS_MODEL_{key}", os.getenv("CACTUS_MODEL", model)),
         effort=os.getenv(f"CACTUS_EFFORT_{key}", effort),
         max_tokens=int(os.getenv(f"CACTUS_MAX_TOKENS_{key}", max_tokens)),
     )
 
 
-PROFILER = _agent("profiler", "low", 8000)
-CLEANER = _agent("cleaner", "low", 8000)
-VISUALISER = _agent("visualiser", "low", 8000)
-ANALYST = _agent("analyst", "medium", 16000)
+# Accuracy where it counts, cheaper models where it doesn't:
+# - Analyst: Opus 5.5. Its answers are what the client sees, so it gets the strongest model.
+# - Profiler and Cleaner: Sonnet 5.5, half Opus's price. A wrong cleaning step makes every later
+#   answer wrong, so these are not put on the smallest model.
+# - Visualiser: Haiku 5.5. Picking charts is low risk and Haiku is about 20x cheaper than Sonnet.
+PROFILER = _agent("profiler", "claude-sonnet-5-5", "low", 8000)
+CLEANER = _agent("cleaner", "claude-sonnet-5-5", "low", 8000)
+VISUALISER = _agent("visualiser", "claude-haiku-5-5", "low", 8000)
+ANALYST = _agent("analyst", DEFAULT_MODEL, "medium", 16000)
 
 # How many sample rows each agent may see. Set to 0 to send only the schema and stats.
 SAMPLE_ROWS = int(os.getenv("CACTUS_SAMPLE_ROWS", "8"))
