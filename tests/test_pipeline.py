@@ -286,3 +286,13 @@ def test_provider_choice(monkeypatch):
     assert config.llm_enabled()  # a Claude key wins once it is added
     monkeypatch.setenv("CACTUS_PROVIDER", "groq")
     assert not config.llm_enabled() and free_llm.detect().provider == "groq"
+
+
+def test_groq_key_on_the_claude_line_is_moved(monkeypatch):
+    from cactus import config, free_llm
+    for k in ("GROQ_API_KEY", "CACTUS_PROVIDER", "CACTUS_OFFLINE", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "gsk_abc123")
+    config._move_misplaced_keys()
+    assert not config.claude_key_set()
+    assert free_llm.detect().provider == "groq" and free_llm.detect().api_key == "gsk_abc123"

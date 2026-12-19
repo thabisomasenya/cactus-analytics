@@ -74,7 +74,9 @@ class LLM:
         try:
             response = self.client.beta.messages.create(**params)
         except anthropic.AuthenticationError as e:
-            raise LLMError("Claude rejected the API key. Check ANTHROPIC_API_KEY.") from e
+            raise LLMError("Claude rejected the API key. If you meant to use a free Groq key, put it on the "
+                           "GROQ_API_KEY= line in .env and leave ANTHROPIC_API_KEY= empty, or set "
+                           "CACTUS_PROVIDER=groq. Then restart the app.") from e
         except anthropic.RateLimitError as e:
             raise LLMError("Claude is rate limiting this key. Try again in a minute.") from e
         except anthropic.BadRequestError as e:

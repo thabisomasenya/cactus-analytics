@@ -70,9 +70,27 @@ MAX_SQL_ROWS = int(os.getenv("CACTUS_MAX_SQL_ROWS", "50"))
 USE_FALLBACKS = os.getenv("CACTUS_USE_FALLBACKS", "1") == "1"
 
 
+# Key prefixes, so a key pasted on the wrong line of .env still goes to the right provider.
+FREE_KEY_PREFIXES = {"gsk_": "GROQ_API_KEY", "AIza": "GEMINI_API_KEY", "sk-or-": "OPENROUTER_API_KEY"}
+
+
+def _move_misplaced_keys() -> None:
+    key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    for prefix, env in FREE_KEY_PREFIXES.items():
+        if key.startswith(prefix):
+            if not os.environ.get(env):
+                os.environ[env] = key
+            del os.environ["ANTHROPIC_API_KEY"]
+            return
+
+
+_move_misplaced_keys()
+
+
 def claude_key_set() -> bool:
     """Claude credentials given explicitly in the environment or .env."""
-    return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN") or os.getenv("ANTHROPIC_PROFILE"))
+    return bool(os.getenv("ANTHROPIC_API_KEY", "").strip() or os.getenv("ANTHROPIC_AUTH_TOKEN")
+                or os.getenv("ANTHROPIC_PROFILE"))
 
 
 def claude_signed_in() -> bool:
