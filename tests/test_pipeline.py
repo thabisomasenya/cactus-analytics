@@ -151,3 +151,47 @@ def test_claude_mode_wiring():
     # The tool result went back to the model in the same conversation.
     assert s.analyst.messages[2]["content"][0]["type"] == "tool_result"
     assert s.meter.calls == 5 and s.meter.cost_usd > 0
+
+
+# ---------------- offline question reader ----------------
+
+@pytest.fixture(scope="module")
+def offline():
+    return offline_session()
+
+
+@pytest.mark.parametrize("question, expect_text, expect_sql", [
+    ("total Amount by Province", "**Gauteng** has the highest total Amount", 'GROUP BY 1'),
+    ("top 3 products by revenue", "**Battery 10kWh**", "LIMIT 3"),
+    ("best selling product", "**Battery 10kWh**", 'SUM("Amount")'),
+    ("which channel has the most orders", "**Store**", "COUNT(*)"),
+    ("which province sells the least", "**Limpopo** has the lowest", "ORDER BY value ASC"),
+    ("revenue per month", "The best month was", "DATE_TRUNC('month'"),
+    ("sales growth over time", "went from", "change_pct"),
+    ("revenue by quarter", "quarter", "DATE_TRUNC('quarter'"),
+    ("average Amount in Gauteng in 2025", "The average Amount is", "YEAR(\"Order Date\") = 2025"),
+    ("Gauteng vs Western Cape revenue", "Western Cape has", "IN ('Western Cape', 'Gauteng')"),
+    ("share of revenue by Channel", "% of the total", "share_pct"),
+    ("how many unique products", "is **5**", "COUNT(DISTINCT \"Product\")"),
+    ("How many Battery 10kWh were sold?", "The total Qty is", 'SUM("Qty")'),
+    ("revenue by product in Western Cape", "highest total Amount", "IN ('Western Cape')"),
+    ("monthly orders for Online", "went from", "IN ('Online')"),
+])
+def test_offline_reader(offline, question, expect_text, expect_sql):
+    ans = offline.analyst.ask(question)
+    assert expect_text in ans.text, ans.text
+    assert ans.queries and expect_sql in ans.queries[0]["sql"], ans.queries
+
+
+def test_offline_reader_numbers_are_right(offline):
+    clean = offline.workspace.df("clean")
+    ans = offline.analyst.ask("total Amount by Province")
+    top = ans.queries[0]["rows"][0]
+    assert top["value"] == pytest.approx(clean.groupby("Province")["Amount"].sum().max(), abs=0.01)
+    assert ans.charts  # grouped answers come with a chart
+
+
+def test_offline_reader_overviews_and_help(offline):
+    assert "600 rows" in offline.analyst.ask("give me a summary").text
+    assert "missing values" in offline.analyst.ask("any missing values?").text
+    assert "offline mode I can answer" in offline.analyst.ask("hello there").text

@@ -24,8 +24,18 @@ streamlit run app.py
 Then open http://localhost:8501 and upload a CSV, or click **Try the sample sales file**.
 
 `ant auth login` (the Anthropic CLI) signs you in through the browser with a Claude Console account; an API key from https://platform.claude.com works too. Without a key the app runs in **offline mode**: rule-based
-agents profile, clean and chart the data, and the Ask tab accepts SQL or simple questions like
-`total Amount by Province`. That makes demos and development free.
+agents profile, clean and chart the data, and a built-in question reader answers common questions with a
+chart and a plain-language summary, for free:
+
+- `total Amount by Province`, `top 3 products by revenue`, `which channel has the most orders`
+- `revenue per month`, `sales growth over time`, `revenue by quarter`
+- `average Amount in Gauteng in 2025`, `revenue by product in Western Cape`
+- `Gauteng vs Western Cape revenue`, `share of revenue by Channel`
+- `how many unique products`, `how many Battery 10kWh were sold`, `summary`, `missing values`
+- or any SQL against the table `clean`
+
+Each answer starts with how the question was read (for example "total Amount by Province, for Channel =
+Online"), so a wrong reading is easy to spot.
 
 Docker: `docker build -t cactus . && docker run -p 8501:8501 --env-file .env cactus`
 

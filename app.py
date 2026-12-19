@@ -42,7 +42,8 @@ def sidebar() -> None:
                 ("Visualiser", config.VISUALISER), ("Analyst", config.ANALYST)]))
         else:
             st.info("Offline mode: no ANTHROPIC_API_KEY, so rule-based agents run instead. "
-                    "Everything works, but questions must be SQL or simple forms like 'total Amount by Province'.")
+                    "Everything works; questions are read by built-in rules (top N, trends, filters, comparisons, "
+                    "shares), so unusual phrasings may not be understood.")
         s = st.session_state.get("session")
         if s and s.meter:
             m = s.meter

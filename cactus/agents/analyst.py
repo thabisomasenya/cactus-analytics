@@ -16,6 +16,7 @@ from ..engine import SQLError, Workspace, records
 from ..llm import LLM, LLMError
 from ..whiteboard import Whiteboard
 from . import visualiser
+from .offline_qa import OfflineQA
 
 AGENT = "Analyst"
 
@@ -79,6 +80,7 @@ class Analyst:
         self.ws, self.board, self.llm, self.profile = ws, board, llm, profile
         self.messages: list[dict[str, Any]] = []
         self._system: list[dict[str, Any]] | None = None
+        self._offline: OfflineQA | None = None
 
     def system(self) -> list[dict[str, Any]]:
         # Built once per dataset and kept byte-identical so it is served from the prompt cache.
@@ -105,7 +107,12 @@ class Analyst:
         self.board.write(AGENT, "Received a question", "The user asked about the data.", detail=question,
                          kind="question")
         if self.llm is None:
-            answer = offline_answer(self.ws, question)
+            if self._offline is None:
+                self._offline = OfflineQA(self.ws, self.profile)
+            answer = offline_answer(self._offline, question)
+            for q in answer.queries:
+                self.board.write(AGENT, "Ran a query", "Offline mode turned the question into SQL.", code=q["sql"],
+                                 detail=f"{len(q['rows'])} rows returned.")
         else:
             answer = self._ask_llm(question)
         answer.cited = sorted({int(n) for n in re.findall(r"\[#(\d+)\]", answer.text)})
@@ -178,49 +185,20 @@ class Analyst:
 
 # ---------------- offline mode ----------------
 
-_AGG_WORDS = {"total": "SUM", "sum": "SUM", "average": "AVG", "mean": "AVG", "avg": "AVG",
-              "max": "MAX", "highest": "MAX", "min": "MIN", "lowest": "MIN"}
-
-
-def offline_answer(ws: Workspace, question: str) -> Answer:
-    """Without an API key the analyst understands two things: raw SQL, and
-    'total|average|max|min <column> by <column>' / 'how many rows'."""
-    q = question.strip()
-    cols = [c["column"] for c in ws.schema("clean")]
-
-    def find(word: str) -> str | None:
-        word = word.strip(" ?.").lower()
-        for c in cols:
-            if c.lower() == word:
-                return c
-        for c in cols:
-            if word and (word in c.lower() or c.lower() in word):
-                return c
-        return None
-
-    sql = None
-    if re.match(r"^\s*(select|with)\b", q, re.I):
-        sql = q
-    elif re.search(r"how many (rows|records)", q, re.I):
-        sql = "SELECT COUNT(*) AS rows FROM clean"
-    else:
-        m = re.search(r"(total|sum|average|mean|avg|max|highest|min|lowest)\s+(?:of\s+)?([\w ]+?)\s+(?:by|per)\s+([\w ]+)",
-                      q, re.I)
-        if m:
-            agg, ycol, xcol = _AGG_WORDS[m.group(1).lower()], find(m.group(2)), find(m.group(3))
-            if ycol and xcol:
-                sql = (f'SELECT "{xcol}", ROUND({agg}("{ycol}"), 2) AS value FROM clean '
-                       f'GROUP BY 1 ORDER BY value DESC')
-    if sql is None:
-        return Answer(text="Offline mode understands SQL or questions like 'total Amount by Region'. "
-                           "Add an ANTHROPIC_API_KEY to ask anything in plain language.")
-    try:
-        df = ws.query(sql, limit=config.MAX_SQL_ROWS)
-    except SQLError as e:
-        return Answer(text=f"That query failed: {e}")
-    rows = records(df)
-    text = "Here is what the data shows:\n\n" + df.head(15).to_markdown(index=False, floatfmt=",.2f") if len(df) else "No rows matched."
-    return Answer(text=text, queries=[{"sql": sql, "purpose": "offline query", "rows": rows}])
+def offline_answer(qa: OfflineQA, question: str) -> Answer:
+    """Without an API key, the rule-based reader in offline_qa.py answers common question types."""
+    reply = qa.answer(question, max_rows=config.MAX_SQL_ROWS)
+    ans = Answer(text=reply.text)
+    if reply.sql:
+        ans.queries.append({"sql": reply.sql, "purpose": "Offline question reader",
+                            "rows": records(reply.df) if reply.df is not None else []})
+    if reply.chart is not None and reply.df is not None:
+        try:
+            ans.charts.append({"spec": reply.chart, "sql": reply.sql,
+                               "figure": visualiser.build_figure(reply.chart, reply.df)})
+        except (ValueError, KeyError):
+            pass
+    return ans
 
 
 __all__ = ["Analyst", "Answer", "LLMError"]
