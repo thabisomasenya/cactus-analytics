@@ -144,6 +144,25 @@ _BOOL_WORDS = {"yes", "no", "true", "false", "y", "n", "t", "f", "1", "0"}
 _MONEY_VALUE = re.compile(r"^\s*[-(]?\s*(R|ZAR|\$|USD|€|£)\s?[\d,. ]+\)?\s*$", re.I)
 
 
+_YEAR_FIRST = re.compile(r"^\s*\d{4}[-/.]\d{1,2}[-/.]\d{1,2}")
+
+
+def parse_dates(s: pd.Series, dayfirst: bool = True) -> pd.Series:
+    """Parse mixed date formats. Year-first values (2026-04-01, 2026/04/18) are read as year-month-day;
+    everything else (18/01/2026) day-first by default, as is usual in South Africa. Impossible dates
+    such as 31/02/2026 become missing."""
+    text = s.astype(str).where(s.notna())
+    year_first = text.str.match(_YEAR_FIRST, na=False)
+    out = pd.Series(pd.NaT, index=s.index, dtype="datetime64[ns]")
+    if year_first.any():
+        out[year_first] = pd.to_datetime(text[year_first].str.replace(r"[/.]", "-", regex=True),
+                                         errors="coerce", format="mixed", yearfirst=True, dayfirst=False)
+    rest = ~year_first & text.notna()
+    if rest.any():
+        out[rest] = pd.to_datetime(text[rest], errors="coerce", format="mixed", dayfirst=dayfirst)
+    return out
+
+
 def numeric_share(s: pd.Series) -> float:
     vals = s.dropna().astype(str)
     if not len(vals):
@@ -156,7 +175,7 @@ def date_share(s: pd.Series) -> float:
     vals = s.dropna().astype(str)
     if not len(vals) or numeric_share(s) > 0.9:
         return 0.0
-    parsed = pd.to_datetime(vals, errors="coerce", format="mixed", dayfirst=True)
+    parsed = parse_dates(vals)
     return float(parsed.notna().mean())
 
 
@@ -202,6 +221,18 @@ def _guess_column(stat: dict[str, Any], s: pd.Series | None) -> dict[str, Any]:
     return {"column": name, "role": role, "target_type": target, "meaning": f"Column '{name}'"}
 
 
+_HEADLINE = re.compile(r"revenue|sales|turnover|amount|total|income|value", re.I)
+
+
+def rank_measures(columns: list[str], roles: dict[str, str]) -> list[str]:
+    """Order money/measure columns so the headline figure (revenue, sales, amount) comes first,
+    ahead of inputs like unit price."""
+    def key(c: str) -> tuple:
+        return (c.endswith("_recorded"), roles.get(c) != "currency", not _HEADLINE.search(c),
+                bool(re.search(r"price|cost|rate|discount", c, re.I)))
+    return sorted(columns, key=key)
+
+
 def heuristic_profile(ws: Workspace, stats: list[dict[str, Any]]) -> dict[str, Any]:
     df = ws.df("raw")
     cols = [_guess_column(s, df[s["column"]]) for s in stats]
@@ -239,7 +270,7 @@ def heuristic_profile(ws: Workspace, stats: list[dict[str, Any]]) -> dict[str, A
                        "why_it_matters": "Duplicates double count totals."})
 
     measures = [c["column"] for c in cols if c["role"] in ("measure", "currency")]
-    measures.sort(key=lambda m: next(c["role"] for c in cols if c["column"] == m) != "currency")
+    measures = rank_measures(measures, {c["column"]: c["role"] for c in cols})
     cats = [c["column"] for c in cols if c["role"] in ("category", "location")]
     dates = [c["column"] for c in cols if c["role"] == "date"]
     questions = []

@@ -24,6 +24,7 @@ from typing import Any
 import pandas as pd
 
 from ..engine import SQLError, Workspace
+from .profiler import rank_measures
 
 AGG_WORDS = [
     (r"\b(average|avg|mean|typical)\b", "AVG"),
@@ -88,12 +89,13 @@ class OfflineQA:
         num = lambda c: any(k in self.types[c] for k in ("INT", "DOUBLE", "FLOAT", "DECIMAL", "REAL", "NUMERIC"))
         self.numeric = [c for c in self.types if num(c) and self.roles[c] not in ("id",)]
         self.dates = [c for c in self.types if "DATE" in self.types[c] or "TIMESTAMP" in self.types[c]]
-        money = [c for c in self.numeric if self.roles[c] == "currency"]
         measures = [c for c in self.numeric if self.roles[c] in ("currency", "measure", "percentage")]
-        self.main_measure = (money or measures or self.numeric or [None])[0]
+        ranked = rank_measures(measures or self.numeric, self.roles)
+        self.main_measure = ranked[0] if ranked else None
         self.categories = [c for c in self.types if c not in self.dates and c not in self.numeric
                            and self.roles[c] not in ("id", "text", "email", "phone")]
         self.values = self._category_values()
+        self.audit = profile.get("audit") or {}
 
     def _category_values(self) -> list[tuple[str, str]]:
         """(column, value) pairs a question might mention, longest value first."""
@@ -115,6 +117,8 @@ class OfflineQA:
         if not words:
             return None
         pool = pool or list(self.types)
+        if "recorded" not in words:  # audit copies of original values are only used when asked for
+            pool = [c for c in pool if not c.endswith("_recorded")]
         for c in sorted(pool, key=lambda c: -len(c)):
             n = _norm(c)
             if n and (re.search(rf"\b{re.escape(n)}s?\b", words) or re.search(rf"\b{re.escape(n.rstrip('s'))}(s|es)?\b", words)):
@@ -185,6 +189,7 @@ class OfflineQA:
                 if self.dates:
                     p.grain = GRAINS.get(words, GRAINS.get(words.rstrip("s")))
                     p.date_col = p.date_col or self.dates[0]
+                    p.headline_one = one
                 break
             col = self._find_column(phrase, self.categories)
             if col:
@@ -234,6 +239,8 @@ class OfflineQA:
             p.ascending, p.headline_one = True, True
         elif re.search(r"\b(most|highest|best|top|largest|biggest)\b", q) and p.group:
             p.headline_one = True
+        if p.grain and p.headline_one and re.search(r"\b(least|lowest|worst|smallest|fewest)\b", q):
+            p.ascending = True
         if p.agg in ("MAX", "MIN") and p.group and not p.limit:
             p.headline_one = True
 
@@ -270,7 +277,8 @@ class OfflineQA:
                 order = "value ASC" if p.ascending else "value DESC"
         p._label = label  # type: ignore[attr-defined]
         if not dims:
-            return f"SELECT ROUND({measure_sql}, 2) AS value, COUNT(*) AS rows_used FROM clean{where_sql}"
+            counted = f"COUNT({_q(p.measure)})" if p.measure and p.agg != "COUNT_DISTINCT" else "COUNT(*)"
+            return f"SELECT ROUND({measure_sql}, 2) AS value, {counted} AS rows_used FROM clean{where_sql}"
 
         group_by = ", ".join(str(i + 1) for i in range(len(dims)))
         null_guard = []
@@ -368,6 +376,10 @@ class OfflineQA:
             elif len(df) > 2 and not p.headline_one:
                 last = df.iloc[-1]
                 headline += f" {last[p.group]} is {'highest' if p.ascending else 'lowest'} at {_fmt(last['value'])}."
+        elif "period" in df.columns and not p.group and p.headline_one:
+            pick = df.loc[df["value"].idxmin() if p.ascending else df["value"].idxmax()]
+            headline = (f"**{_period(pick['period'], p.grain)}** had the {'lowest' if p.ascending else 'highest'} "
+                        f"{label}: **{_fmt(pick['value'])}**.")
         elif "period" in df.columns and not p.group:
             first, last = df.iloc[0], df.iloc[-1]
             best = df.loc[df["value"].idxmax()]
@@ -378,6 +390,18 @@ class OfflineQA:
             headline += f" The best {p.grain} was {_period(best['period'], p.grain)} at {_fmt(best['value'])}."
             if p.grain and len(df) > 1:
                 headline += f" Note: the last {p.grain} may be incomplete."
+        notes = []
+        for line in self.audit.get("sensitivity", []):
+            if p.group and f"leading {p.group} changes" in line:
+                notes.append("Caution: " + line.replace("Excluding", "excluding", 1) + " See the Auditor's notes on the whiteboard.")
+        if p.grain and p.date_col and "quality_flags" in self.types:
+            bad = self.ws.query(f"SELECT COUNT(*) AS n FROM clean WHERE quality_flags LIKE {_lit('%invalid ' + p.date_col + '%')}")
+            n = int(bad["n"][0]) if len(bad) else 0
+            if n:
+                notes.append(f"{n} row(s) with an impossible date are counted in overall totals but left out of "
+                             f"this {p.grain}ly breakdown.")
+        if notes:
+            headline = (headline + "\n\n" + " ".join(notes)).strip()
         show = df.copy()
         if "period" in show.columns:
             show["period"] = show["period"].map(lambda v: _period(v, p.grain))
@@ -438,7 +462,7 @@ def _fmt(v: Any) -> str:
         f = float(v)
     except (TypeError, ValueError):
         return str(v)
-    return f"{f:,.0f}" if abs(f) >= 1000 or f.is_integer() else f"{f:,.2f}"
+    return f"{f:,.0f}" if f.is_integer() else f"{f:,.2f}"
 
 
 def _period(v: Any, grain: str | None) -> str:

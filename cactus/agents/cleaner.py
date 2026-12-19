@@ -18,7 +18,7 @@ from ..engine import Workspace
 from ..llm import LLM
 from ..repair import repair
 from ..whiteboard import Whiteboard
-from .profiler import date_share, strip_number
+from .profiler import parse_dates, strip_number
 
 AGENT = "Cleaner"
 
@@ -100,6 +100,20 @@ def run(ws: Workspace, board: Whiteboard, llm: LLM | None, profile: dict[str, An
     before_rows = len(df)
     applied = []
     for step in plan["steps"]:
+        col = step.get("column")
+        numeric_col = col in df.columns and (pd.api.types.is_numeric_dtype(df[col]) or
+                                             next((c["target_type"] for c in profile["columns"] if c["column"] == col),
+                                                  "") in ("float", "integer"))
+        if step["op"] == "fill_missing" and (numeric_col or step.get("strategy") in ("median", "mean")):
+            board.write(AGENT, f"Skipped filling '{col}'",
+                        "Filling missing numbers would invent figures; they stay missing and drop out of totals.",
+                        kind="warning")
+            continue
+        if step["op"] == "drop_rows_missing" and numeric_col:
+            board.write(AGENT, f"Skipped dropping rows with missing '{col}'",
+                        "Those rows still hold other valid facts. Missing numbers drop out of totals on their own, "
+                        "and the Auditor can recalculate derived values.", kind="warning")
+            continue
         try:
             df, changed, code = apply_step(df, step)
         except Exception as e:  # a bad step should not stop the rest of the plan
@@ -109,12 +123,15 @@ def run(ws: Workspace, board: Whiteboard, llm: LLM | None, profile: dict[str, An
         applied.append({**step, "changed": changed})
         board.write(AGENT, _label(step), step["why"], detail=changed, code=code)
 
+    from . import auditor  # rule-based checks run whatever model wrote the plan
+    df, findings = auditor.run(df, ws.df("raw"), profile, board)
+
     ws.set_clean(df)
     board.write(AGENT, "Saved the cleaned table",
                 "Every later answer uses the cleaned table, so totals and groups are consistent.",
                 detail=f"{before_rows:,} rows in, {len(df):,} rows out, {len(df.columns)} columns.",
                 code="CREATE TABLE clean AS <raw after the steps above>")
-    return {"plan": plan, "applied": applied, "rows_before": before_rows, "rows_after": len(df)}
+    return {"plan": plan, "applied": applied, "rows_before": before_rows, "rows_after": len(df), "audit": findings}
 
 
 def _label(step: dict[str, Any]) -> str:
@@ -166,12 +183,12 @@ def apply_step(df: pd.DataFrame, step: dict[str, Any]) -> tuple[pd.DataFrame, st
     if op == "to_date":
         s = df[col]
         dayfirst = True if step.get("dayfirst") is None else bool(step["dayfirst"])
-        new = pd.to_datetime(s.astype(str).where(s.notna()), errors="coerce", format="mixed", dayfirst=dayfirst)
+        new = parse_dates(s, dayfirst=dayfirst)
         failed = int((s.notna() & new.isna()).sum())
         df[col] = new
         rng = f"{new.min():%Y-%m-%d} to {new.max():%Y-%m-%d}" if new.notna().any() else "no valid dates"
         note = f" {failed} values could not be read as dates." if failed else ""
-        return df, f"Range {rng}.{note}", f"df['{col}'] = pd.to_datetime(df['{col}'], dayfirst={dayfirst}, format='mixed')"
+        return df, f"Range {rng}.{note}", f"df['{col}'] = parse_dates(df['{col}'])  # year-first as Y-M-D, others day-first={dayfirst}"
 
     if op == "to_boolean":
         truthy = {"yes", "y", "true", "t", "1"}
@@ -303,8 +320,6 @@ def heuristic_plan(df: pd.DataFrame, profile: dict[str, Any]) -> dict[str, Any]:
         if role in ("category", "location") and s.isna().any():
             steps.append(_step("fill_missing", col, "Missing groups are labelled so they still show up in counts.",
                                strategy="constant", value="Unknown"))
-        if role in ("currency", "measure") and target in ("float", "integer") and date_share(s) == 0:
-            steps.append(_step("flag_outliers", col, "Extreme values are marked for review rather than deleted."))
     if profile.get("duplicate_rows"):
         steps.append(_step("drop_duplicates", None, "Exact duplicate rows would double count totals."))
     return {"steps": steps, "summary": "Offline mode: standard fixes for spacing, types, spelling and duplicates."}

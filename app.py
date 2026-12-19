@@ -15,7 +15,8 @@ from cactus.whiteboard import Entry
 
 st.set_page_config(page_title="Cactus Analytics", page_icon="🌵", layout="wide")
 
-AGENT_ICONS = {"Orchestrator": "🧭", "Profiler": "🔎", "Cleaner": "🧹", "Visualiser": "📊", "Analyst": "💬"}
+AGENT_ICONS = {"Orchestrator": "🧭", "Profiler": "🔎", "Cleaner": "🧹", "Auditor": "🛡️", "Visualiser": "📊",
+               "Analyst": "💬"}
 KIND_STYLE = {"warning": "⚠️ ", "finding": "💡 ", "question": "❓ ", "answer": "✅ "}
 
 

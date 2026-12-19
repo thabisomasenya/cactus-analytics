@@ -5,8 +5,14 @@ A team of AI agents for business data. Upload a file and they:
 1. **Profile** it: work out what kind of data it is, what one row means, and the role of every column.
 2. **Clean** it: fix numbers stored as text (`R1 200,00`), mixed date formats, spelling variants
    (`gauteng`, `GAUTENG`, `KZN`), missing values and duplicates.
-3. **Visualise** it: pick the 3 to 5 charts that tell its story.
-4. **Answer questions** about it in plain language, backed by SQL it runs on the cleaned data.
+3. **Audit** it with rule-based checks that run whatever model is used: exact and possible duplicates,
+   alias and typo spellings (`JHB`, `pta`, `cofee`), out-of-range values (zero or negative prices, discounts
+   outside 0-1, a rating of 8 on a 1-5 scale), impossible dates (31/02), derived columns recalculated from
+   their inputs (revenue = units x price x (1 - discount)), and extreme values flagged with a check of whether
+   leaving them out changes the conclusions. Source values are never overwritten: the raw table stays, and
+   recalculated columns keep the original beside them (`revenue_ZAR_recorded`).
+4. **Visualise** it: pick the 3 to 5 charts that tell its story.
+5. **Answer questions** about it in plain language, backed by SQL it runs on the cleaned data.
 
 Every step is written to a **whiteboard**: what the agent did, why, and the code it ran. The Analyst
 reads the whiteboard and cites it (`[#4]`) when an answer depends on how the data was cleaned.
@@ -57,7 +63,9 @@ use the sample file or public data with them, not client data.
 
 Docker: `docker build -t cactus . && docker run -p 8501:8501 --env-file .env cactus`
 
-Tests: `pytest` (they use offline mode and a fake Claude client, so they cost nothing).
+Tests: `pytest` (they use offline mode and fake model clients, so they cost nothing). `tests/data/data_quality_test.csv`
+is a deliberately messy retail file; the tests check the app reproduces an independent analysis of it exactly:
+R42,824.10 revenue across 254 revenue-eligible records, and every regional, product, channel and monthly total.
 
 ## How it keeps costs low
 

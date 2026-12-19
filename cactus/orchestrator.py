@@ -73,6 +73,7 @@ def run_pipeline(s: Session, on_stage: Callable[[str], None] | None = None) -> S
 
     stage("Cleaner is fixing the data")
     s.cleaning = cleaner.run(s.workspace, s.board, s.llm, s.profile)
+    s.profile["audit"] = s.cleaning.get("audit", {})
 
     stage("Visualiser is choosing charts")
     s.charts = visualiser.run(s.workspace, s.board, s.llm, s.profile)

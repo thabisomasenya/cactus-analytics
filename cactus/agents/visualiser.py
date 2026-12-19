@@ -16,6 +16,7 @@ from .. import config
 from ..engine import SQLError, Workspace
 from ..llm import LLM
 from ..repair import repair
+from .profiler import rank_measures
 from ..whiteboard import Whiteboard
 
 AGENT = "Visualiser"
@@ -59,7 +60,7 @@ SYSTEM = (
     "time_grain for trends over a date column, 'bar' with an aggregation for comparing groups (set top_n "
     "for columns with many values), 'histogram' for the spread of one number, 'scatter' for the "
     "relation of two numbers, 'box' for spread by group. Only set color for a category with at most 3 "
-    "values worth comparing; never put two measures on one chart. For count, y may be null. For each "
+    "values worth comparing; never put two measures on one chart. Never chart columns ending in _recorded, or the is_outlier and quality_flags columns: they are audit columns. For count, y may be null. For each "
     "chart say in one sentence what question it answers."
 )
 
@@ -82,6 +83,8 @@ def run(ws: Workspace, board: Whiteboard, llm: LLM | None, profile: dict[str, An
     else:
         specs = heuristic_specs(schema, roles, ws)
 
+    audit_cols = {c["column"] for c in schema if c["column"].endswith("_recorded") or c["column"] in ("is_outlier", "quality_flags")}
+    specs = [sp for sp in specs if not ({sp.get("x"), sp.get("y"), sp.get("color")} & audit_cols)]
     charts = []
     for spec in specs[:6]:
         try:
@@ -183,7 +186,7 @@ def build_figure(spec: dict[str, Any], data: pd.DataFrame) -> go.Figure:
 def heuristic_specs(schema: list[dict[str, str]], roles: dict[str, str], ws: Workspace) -> list[dict[str, Any]]:
     types = {c["column"]: c["type"] for c in schema}
     measures = [c for c in types if roles.get(c) in ("currency", "measure") and _numeric(types[c])]
-    measures.sort(key=lambda c: roles.get(c) != "currency")  # money first: it is usually the headline
+    measures = rank_measures(measures, roles)  # revenue before unit price
     dates = [c for c in types if "DATE" in types[c] or "TIMESTAMP" in types[c]]
     cats = [c for c in types if roles.get(c) in ("category", "location") and c not in dates]
     base = {"y": None, "agg": None, "color": None, "time_grain": None, "top_n": None}

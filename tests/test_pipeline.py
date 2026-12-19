@@ -296,3 +296,50 @@ def test_groq_key_on_the_claude_line_is_moved(monkeypatch):
     config._move_misplaced_keys()
     assert not config.claude_key_set()
     assert free_llm.detect().provider == "groq" and free_llm.detect().api_key == "gsk_abc123"
+
+
+# ---------------- data quality test file vs the reference report ----------------
+
+DQ = Path(__file__).resolve().parent / "data" / "data_quality_test.csv"
+
+
+@pytest.fixture(scope="module")
+def dq():
+    return orchestrator.run_pipeline(orchestrator.start(Workspace.from_path(DQ), offline=True))
+
+
+def test_dq_totals_match_reference_report(dq):
+    c = dq.workspace.df("clean")
+    assert len(c) == 261                                  # 262 rows less 1 exact duplicate
+    assert c["revenue_ZAR"].notna().sum() == 254          # revenue-eligible records
+    assert c["revenue_ZAR"].sum() == pytest.approx(42824.10, abs=0.01)
+    by = lambda col: pytest.approx(c.groupby(col)["revenue_ZAR"].sum().to_dict(), abs=0.011)  # report rounds to cents
+    assert {"Johannesburg": 15459.19, "Pretoria": 12889.28, "Centurion": 7396.63, "Soweto": 7079.00} == by("region")
+    assert {"Sandwich": 12552.65, "Coffee": 11703.92, "Tea": 8285.75, "Juice": 5397.70, "Muffin": 4884.08} == by("product")
+    assert {"In-store": 19090.88, "Delivery": 13648.60, "Online": 10084.61} == by("sales_channel")
+    monthly = c.groupby(c["date"].dt.month)["revenue_ZAR"].agg(["sum", "count"]).round(2)
+    assert monthly["sum"].to_dict() == {1: 7408.12, 2: 9227.14, 3: 9544.78, 4: 5818.02, 5: 6014.81, 6: 4529.62}
+    assert monthly["count"].to_dict() == {1: 50, 2: 43, 3: 55, 4: 36, 5: 37, 6: 32}
+    assert c["customer_rating"].count() == 256 and c["customer_rating"].mean() == pytest.approx(2.95, abs=0.005)
+
+
+def test_dq_issues_are_logged_with_ids(dq):
+    board = " ".join(f"{e.action} {e.why} {e.detail}" for e in dq.board.entries if e.agent == "Auditor")
+    for expected in ["TX0083", "TX_DUPLICATE_LOOKALIKE", "'cofee' to 'Coffee'", "TX0042: '31/02/2026'",
+                     "TX0073: 0", "TX0156: -15", "TX0091: 1.5", "TX0215: -0.1", "TX0131: 8",
+                     "TX0106 recorded 9,999.00, should be 182.88", "TX0231", "TX0161",
+                     "leading region changes from Johannesburg to Pretoria", "39,824.10"]:
+        assert expected in board, expected
+    c = dq.workspace.df("clean")
+    assert set(c["region"]) == {"Johannesburg", "Pretoria", "Centurion", "Soweto"}
+    assert c.loc[c["is_outlier"], "transaction_id"].tolist() == ["TX0161"]
+    assert c.loc[c["transaction_id"] == "TX0106", "revenue_ZAR_recorded"].item() == 9999.0
+
+
+def test_dq_charts_and_answers_use_clean_revenue(dq):
+    titles = [ch["spec"]["title"] for ch in dq.charts]
+    assert titles[0] == "revenue_ZAR per month" and not any("recorded" in t for t in titles)
+    ans = dq.analyst.ask("total revenue by region")
+    assert "**Johannesburg**" in ans.text and "Pretoria" in ans.text and "Caution" in ans.text
+    assert "impossible date" in dq.analyst.ask("revenue per month").text
+    assert "42,824.10" in dq.analyst.ask("total revenue").text
