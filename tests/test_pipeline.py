@@ -195,3 +195,94 @@ def test_offline_reader_overviews_and_help(offline):
     assert "600 rows" in offline.analyst.ask("give me a summary").text
     assert "missing values" in offline.analyst.ask("any missing values?").text
     assert "offline mode I can answer" in offline.analyst.ask("hello there").text
+
+
+# ---------------- free OpenAI-compatible provider with a sloppy fake model ----------------
+
+from cactus.free_llm import FreeLLM, FreeSettings, _extract_json  # noqa: E402
+from cactus.repair import repair  # noqa: E402
+
+
+def chat_reply(content=None, tool_calls=None):
+    msg = NS(content=content, tool_calls=tool_calls)
+    return NS(choices=[NS(message=msg)], usage=NS(prompt_tokens=900, completion_tokens=150))
+
+
+class FakeChat:
+    def __init__(self):
+        self.calls = []
+        self.analyst_turn = 0
+
+    def create(self, **params):
+        self.calls.append(params)
+        system = params["messages"][0]["content"]
+        if system.startswith("You are the Profiler"):
+            # Fenced, chatty, missing fields, wrong-case enum, made-up column.
+            return chat_reply('Sure! Here it is:\n```json\n{"dataset_type": "solar sales", "row_grain": "one order", '
+                              '"columns": [{"column": "Amount", "role": "Currency"}, {"column": "Ghost", "role": "id"}], '
+                              '"issues": [{"column": "Amount", "issue": "text money"}]}\n```')
+        if system.startswith("You are the Cleaner"):
+            return chat_reply('{"summary": "fix it", "steps": ['
+                              '{"op": "to_number", "column": "Amount", "why": "money as text"},'
+                              '{"op": "explode_everything", "column": "Amount"},'
+                              '{"op": "standardise_case", "column": "Channel", "case": "TITLE"},'
+                              '{"op": "drop_duplicates"}]}')
+        if system.startswith("You are the Visualiser"):
+            return chat_reply('{"charts": [{"title": "Revenue by channel", "chart": "bar", "x": "Channel", '
+                              '"y": "Amount", "agg": "sum"}, {"chart": "pie", "x": "Channel"}]}')
+        self.analyst_turn += 1
+        if self.analyst_turn == 1:
+            call = NS(id="call_1", function=NS(name="run_sql", arguments=json.dumps(
+                {"sql": "SELECT Channel, SUM(Amount) AS revenue FROM clean GROUP BY 1 ORDER BY 2 DESC",
+                 "purpose": "Revenue per channel"})))
+            return chat_reply(None, [call])
+        return chat_reply("Reseller brings in the most revenue.")
+
+
+def test_extract_json_handles_chatty_replies():
+    assert _extract_json('Here you go: {"a": {"b": "}"}} thanks') == {"a": {"b": "}"}}
+    assert _extract_json('```json\n{"x": 1}\n```') == {"x": 1}
+
+
+def test_repair_fills_and_drops():
+    from cactus.agents.cleaner import SCHEMA
+    fixed = repair({"steps": [{"op": "to_number", "column": "A", "extra": 1}]}, SCHEMA)
+    step = fixed["steps"][0]
+    assert step["case"] is None and "extra" not in step and fixed["summary"] is None
+
+
+def test_free_provider_pipeline():
+    fake = FakeChat()
+    llm = FreeLLM(FreeSettings("groq", "https://example.invalid", "k", "openai/gpt-oss-120b", "openai/gpt-oss-120b"),
+                  client=NS(chat=NS(completions=fake)))
+    s = orchestrator.run_pipeline(orchestrator.start(Workspace.from_path(SAMPLE), llm=llm))
+    assert s.profile["dataset_type"] == "solar sales"
+    cols = {c["column"]: c for c in s.profile["columns"]}
+    assert "Ghost" not in cols and cols["Amount"]["role"] == "currency"
+    assert cols["Province"]["role"]  # skipped columns filled in by the rule-based guess
+    clean = s.workspace.df("clean")
+    assert pd.api.types.is_numeric_dtype(clean["Amount"]) and len(clean) == 600
+    assert not any("explode" in e.action for e in s.board.entries)  # unknown operation never runs
+    assert [c["spec"]["title"] for c in s.charts] == ["Revenue by channel"]  # invalid 'pie' chart dropped
+    assert fake.calls[0]["response_format"] == {"type": "json_object"}
+
+    ans = s.analyst.ask("Which channel makes the most?")
+    assert ans.text.startswith("Reseller") and ans.queries[0]["rows"][0]["Channel"] == "Reseller"
+    tool_msg = s.analyst.messages[-2]
+    assert s.analyst._recent[-1][0] == "Which channel makes the most?"
+    assert tool_msg["role"] == "tool" and tool_msg["tool_call_id"] == "call_1"
+    assert s.meter.cost_usd == 0 and s.meter.calls == 5
+
+
+def test_provider_choice(monkeypatch):
+    from cactus import config, free_llm
+    for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "GROQ_API_KEY", "GEMINI_API_KEY",
+              "OPENROUTER_API_KEY", "CACTUS_FREE_API_KEY", "CACTUS_PROVIDER", "CACTUS_OFFLINE"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(config, "claude_signed_in", lambda: True)
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test")
+    assert not config.llm_enabled() and free_llm.detect().provider == "groq"  # free key beats a CLI sign-in
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    assert config.llm_enabled()  # a Claude key wins once it is added
+    monkeypatch.setenv("CACTUS_PROVIDER", "groq")
+    assert not config.llm_enabled() and free_llm.detect().provider == "groq"

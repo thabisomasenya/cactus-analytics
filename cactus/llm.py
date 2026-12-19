@@ -45,8 +45,18 @@ class UsageMeter:
         self.cost_usd += cost
         self.by_agent[agent] = self.by_agent.get(agent, 0.0) + cost
 
+    def add_free(self, agent: str, input_tokens: int, output_tokens: int) -> None:
+        """A call to a free provider: count the tokens, cost nothing."""
+        self.calls += 1
+        self.input_tokens += input_tokens
+        self.output_tokens += output_tokens
+        self.by_agent.setdefault(agent, 0.0)
+
 
 class LLM:
+    kind = "anthropic"
+    label = "Claude"
+
     def __init__(self, meter: UsageMeter | None = None, client: anthropic.Anthropic | None = None):
         self.client = client or anthropic.Anthropic()
         self.meter = meter or UsageMeter()

@@ -15,6 +15,7 @@ import plotly.graph_objects as go
 from .. import config
 from ..engine import SQLError, Workspace
 from ..llm import LLM
+from ..repair import repair
 from ..whiteboard import Whiteboard
 
 AGENT = "Visualiser"
@@ -75,7 +76,9 @@ def run(ws: Workspace, board: Whiteboard, llm: LLM | None, profile: dict[str, An
             "columns": [{**c, "role": roles.get(c["column"], "other")} for c in schema],
             "column_stats": ws.column_stats("clean"),
         }, default=str)
-        specs = llm.json(AGENT, config.VISUALISER, SYSTEM, prompt, SCHEMA)["charts"]
+        specs = repair(llm.json(AGENT, config.VISUALISER, SYSTEM, prompt, SCHEMA), SCHEMA)["charts"] or []
+        specs = [{**sp, "title": sp.get("title") or f"{sp['chart']} of {sp['x']}", "why": sp.get("why") or ""}
+                 for sp in specs if sp.get("chart") and sp.get("x")]
     else:
         specs = heuristic_specs(schema, roles, ws)
 

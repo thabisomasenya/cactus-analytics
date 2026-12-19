@@ -81,6 +81,7 @@ class Analyst:
         self.messages: list[dict[str, Any]] = []
         self._system: list[dict[str, Any]] | None = None
         self._offline: OfflineQA | None = None
+        self._recent: list[tuple[str, str]] = []
 
     def system(self) -> list[dict[str, Any]]:
         # Built once per dataset and kept byte-identical so it is served from the prompt cache.
@@ -113,6 +114,8 @@ class Analyst:
             for q in answer.queries:
                 self.board.write(AGENT, "Ran a query", "Offline mode turned the question into SQL.", code=q["sql"],
                                  detail=f"{len(q['rows'])} rows returned.")
+        elif getattr(self.llm, "kind", "anthropic") == "openai":
+            answer = self._ask_free(question)
         else:
             answer = self._ask_llm(question)
         answer.cited = sorted({int(n) for n in re.findall(r"\[#(\d+)\]", answer.text)})
@@ -151,36 +154,90 @@ class Analyst:
 
     def _run_tool(self, block: Any, answer: Answer) -> dict[str, Any]:
         args = block.input if isinstance(block.input, dict) else {}
-        sql = args.get("sql", "")
+        content, is_error = self._execute(block.name, args, answer)
+        result = {"type": "tool_result", "tool_use_id": block.id, "content": content}
+        if is_error:
+            result["is_error"] = True
+        return result
+
+    def _execute(self, name: str, args: dict[str, Any], answer: Answer) -> tuple[str, bool]:
+        """Run one tool call from any provider. Returns (content for the model, is_error)."""
+        sql = str(args.get("sql") or "")
         try:
-            if block.name == "run_sql":
+            if name == "run_sql":
                 df = self.ws.query(sql, limit=config.MAX_SQL_ROWS)
                 rows = records(df)
-                answer.queries.append({"sql": sql, "purpose": args.get("purpose", ""), "rows": rows})
-                self.board.write(AGENT, "Ran a query", args.get("purpose", "To answer the question."),
-                                 code=sql, detail=f"{len(rows)} rows returned.")
-                return {"type": "tool_result", "tool_use_id": block.id,
-                        "content": json.dumps({"rows": rows, "row_count": len(rows),
-                                               "truncated": len(rows) >= config.MAX_SQL_ROWS}, default=str)}
-            if block.name == "show_chart":
+                purpose = str(args.get("purpose") or "To answer the question.")
+                answer.queries.append({"sql": sql, "purpose": purpose, "rows": rows})
+                self.board.write(AGENT, "Ran a query", purpose, code=sql, detail=f"{len(rows)} rows returned.")
+                return json.dumps({"rows": rows, "row_count": len(rows),
+                                   "truncated": len(rows) >= config.MAX_SQL_ROWS}, default=str), False
+            if name == "show_chart":
                 df = self.ws.query(sql, limit=2000)
-                spec = {"title": args["title"], "chart": args["chart"], "x": args["x"],
-                        "y": None if args["chart"] != "scatter" else args["y"],
+                chart = args.get("chart") if args.get("chart") in ("bar", "line", "scatter") else "bar"
+                title, x, y = str(args.get("title") or "Chart"), args.get("x"), args.get("y") or "value"
+                if x not in df.columns:
+                    raise ValueError(f"the query has no column '{x}'")
+                spec = {"title": title, "chart": chart, "x": x, "y": y if chart == "scatter" else None,
                         "agg": "sum", "color": None, "time_grain": None, "top_n": None, "why": ""}
-                if args["chart"] != "scatter" and args["y"] != "value" and args["y"] in df.columns:
-                    df = df.rename(columns={args["y"]: "value"})
-                    spec["y"] = args["y"]
+                if chart != "scatter" and y != "value" and y in df.columns:
+                    df = df.rename(columns={y: "value"})
+                    spec["y"] = y
                 fig = visualiser.build_figure(spec, df)
                 answer.charts.append({"spec": spec, "sql": sql, "figure": fig})
-                self.board.write(AGENT, f"Drew a chart: {args['title']}", "A picture makes this answer clearer.",
-                                 code=sql)
-                return {"type": "tool_result", "tool_use_id": block.id,
-                        "content": f"Chart shown to the user ({len(df)} points)."}
-            raise ValueError(f"unknown tool {block.name}")
+                self.board.write(AGENT, f"Drew a chart: {title}", "A picture makes this answer clearer.", code=sql)
+                return f"Chart shown to the user ({len(df)} points).", False
+            raise ValueError(f"unknown tool {name}")
         except (SQLError, ValueError, KeyError) as e:
             self.board.write(AGENT, "A query failed", "I will correct it and try again.", code=sql,
                              detail=str(e), kind="warning")
-            return {"type": "tool_result", "tool_use_id": block.id, "content": f"Error: {e}", "is_error": True}
+            return f"Error: {e}", True
+
+    # ---------------- free OpenAI-compatible providers ----------------
+
+    def _ask_free(self, question: str) -> Answer:
+        answer = Answer(text="")
+        # Free tiers have small per-minute token budgets, so each question starts from the dataset context
+        # plus the last two questions and answers, not the full tool history.
+        system_text = "\n\n".join(b["text"] for b in self.system())
+        self.messages = [{"role": "system", "content": system_text}]
+        for q, a in self._recent[-2:]:
+            self.messages += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
+        self.messages.append({"role": "user", "content": question})
+        answer = self._free_loop(answer)
+        self._recent.append((question, answer.text))
+        return answer
+
+    def _free_loop(self, answer: Answer) -> Answer:
+        tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
+                                                   "parameters": t["input_schema"]}} for t in TOOLS]
+        for step in range(config.MAX_ANALYST_STEPS + 1):
+            last = step == config.MAX_ANALYST_STEPS
+            if last:
+                self.messages.append({"role": "user", "content": "You have reached the query limit. "
+                                                                 "Answer now with what you found."})
+            msg = self.llm.chat(AGENT, config.ANALYST, self.messages, None if last else tools)
+            calls = list(getattr(msg, "tool_calls", None) or [])
+            entry: dict[str, Any] = {"role": "assistant", "content": msg.content or ""}
+            if calls:
+                entry["tool_calls"] = [{"id": c.id, "type": "function",
+                                        "function": {"name": c.function.name, "arguments": c.function.arguments}}
+                                       for c in calls]
+            self.messages.append(entry)
+            if not calls:
+                answer.text = (msg.content or "").strip() or "The model returned an empty answer. Try rephrasing."
+                return answer
+            for c in calls:
+                try:
+                    args = json.loads(c.function.arguments or "{}")
+                    if not isinstance(args, dict):
+                        raise ValueError
+                    content, _ = self._execute(c.function.name, args, answer)
+                except (json.JSONDecodeError, ValueError):
+                    content = "Error: the tool arguments were not valid JSON. Send an object with the listed fields."
+                self.messages.append({"role": "tool", "tool_call_id": c.id, "content": content})
+        answer.text = "I could not finish this answer within the query limit."
+        return answer
 
 
 # ---------------- offline mode ----------------

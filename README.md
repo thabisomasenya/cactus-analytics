@@ -37,6 +37,24 @@ chart and a plain-language summary, for free:
 Each answer starts with how the question was read (for example "total Amount by Province, for Channel =
 Online"), so a wrong reading is easy to spot.
 
+### Try it on a free cloud model first
+
+Before buying Claude credits you can run the same agents on a free cloud model. Put one free key in `.env`:
+
+| Provider | Free key | Default model |
+|---|---|---|
+| Groq (recommended) | https://console.groq.com/keys | `openai/gpt-oss-120b` |
+| Google Gemini | https://aistudio.google.com/apikey | `gemini-3.8-flash` |
+| OpenRouter | https://openrouter.ai/keys | `openai/gpt-oss-120b:free` |
+
+Change the model with `CACTUS_FREE_MODEL`. The app picks, in order: `CACTUS_PROVIDER` if set, a Claude key,
+a free key, then offline mode. So adding `ANTHROPIC_API_KEY` later switches to Claude with no other change.
+
+Free models follow instructions less reliably, so their replies are repaired against each agent's schema, bad
+cleaning steps and charts are skipped (and logged on the whiteboard), and each question is capped at 6 queries.
+Free tiers have per-minute and daily limits and usually let the provider keep and learn from what you send:
+use the sample file or public data with them, not client data.
+
 Docker: `docker build -t cactus . && docker run -p 8501:8501 --env-file .env cactus`
 
 Tests: `pytest` (they use offline mode and a fake Claude client, so they cost nothing).

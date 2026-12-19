@@ -70,11 +70,27 @@ MAX_SQL_ROWS = int(os.getenv("CACTUS_MAX_SQL_ROWS", "50"))
 USE_FALLBACKS = os.getenv("CACTUS_USE_FALLBACKS", "1") == "1"
 
 
-def llm_enabled() -> bool:
-    """True when Claude credentials are configured. Without them the agents run in offline mode."""
-    if os.getenv("CACTUS_OFFLINE") == "1":
-        return False
-    if os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN") or os.getenv("ANTHROPIC_PROFILE"):
-        return True
-    # A browser sign-in from `ant auth login` is stored here and picked up by the SDK.
+def claude_key_set() -> bool:
+    """Claude credentials given explicitly in the environment or .env."""
+    return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN") or os.getenv("ANTHROPIC_PROFILE"))
+
+
+def claude_signed_in() -> bool:
+    """A browser sign-in from `ant auth login` is stored here and picked up by the SDK."""
     return (Path.home() / ".config" / "anthropic").is_dir()
+
+
+def llm_enabled() -> bool:
+    """True when the Claude agents should run. Order: CACTUS_PROVIDER, a Claude key, a free key, a CLI sign-in."""
+    provider = os.getenv("CACTUS_PROVIDER", "auto").lower()
+    if os.getenv("CACTUS_OFFLINE") == "1" or provider == "offline":
+        return False
+    if provider == "claude":
+        return True
+    if provider != "auto":
+        return False  # a free provider was chosen by name
+    if claude_key_set():
+        return True
+    if any(os.getenv(k) for k in ("GROQ_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "CACTUS_FREE_API_KEY")):
+        return False
+    return claude_signed_in()

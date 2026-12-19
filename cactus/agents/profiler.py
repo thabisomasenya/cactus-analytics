@@ -11,6 +11,7 @@ import pandas as pd
 from .. import config
 from ..engine import Workspace
 from ..llm import LLM
+from ..repair import repair
 from ..whiteboard import Whiteboard
 
 AGENT = "Profiler"
@@ -87,8 +88,8 @@ def run(ws: Workspace, board: Whiteboard, llm: LLM | None) -> dict[str, Any]:
             "column_stats": stats,
             "sample_rows": ws.sample(config.SAMPLE_ROWS, "raw"),
         }, default=str)
-        profile = llm.json(AGENT, config.PROFILER, SYSTEM, prompt, SCHEMA)
-        profile = _reconcile(profile, stats)
+        profile = repair(llm.json(AGENT, config.PROFILER, SYSTEM, prompt, SCHEMA), SCHEMA)
+        profile = _reconcile(profile, stats, ws)
     else:
         profile = heuristic_profile(ws, stats)
 
@@ -110,15 +111,26 @@ def run(ws: Workspace, board: Whiteboard, llm: LLM | None) -> dict[str, Any]:
     return profile
 
 
-def _reconcile(profile: dict[str, Any], stats: list[dict[str, Any]]) -> dict[str, Any]:
-    """Keep only real columns, and add any the model skipped, so later agents never act on a made-up name."""
+def _reconcile(profile: dict[str, Any], stats: list[dict[str, Any]], ws: Workspace) -> dict[str, Any]:
+    """Keep only real columns, and fill in any the model skipped or left incomplete with the rule-based
+    guess, so later agents never act on a made-up name or a missing role."""
+    df = ws.df("raw")
     names = [s["column"] for s in stats]
-    by_name = {c["column"]: c for c in profile.get("columns", []) if c["column"] in names}
+    given = {c["column"]: c for c in (profile.get("columns") or []) if c.get("column") in names}
+    columns = []
     for s in stats:
-        if s["column"] not in by_name:
-            by_name[s["column"]] = _guess_column(s, None)
-    profile["columns"] = [by_name[n] for n in names]
-    profile["issues"] = [i for i in profile.get("issues", []) if i["column"] in names or i["column"] == "*"]
+        guess = _guess_column(s, df[s["column"]])
+        c = given.get(s["column"]) or {}
+        columns.append({k: c.get(k) or guess[k] for k in ("column", "role", "target_type", "meaning")})
+    profile["columns"] = columns
+    profile["issues"] = [i for i in (profile.get("issues") or [])
+                         if i.get("issue") and (i.get("column") in names or i.get("column") == "*")]
+    for i in profile["issues"]:
+        i["why_it_matters"] = i.get("why_it_matters") or "It can make totals or groups wrong."
+    profile["dataset_type"] = profile.get("dataset_type") or "tabular business data"
+    profile["description"] = profile.get("description") or ""
+    profile["row_grain"] = profile.get("row_grain") or "one record"
+    profile["suggested_questions"] = [q for q in (profile.get("suggested_questions") or []) if q]
     return profile
 
 

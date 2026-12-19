@@ -16,6 +16,7 @@ import pandas as pd
 from .. import config
 from ..engine import Workspace
 from ..llm import LLM
+from ..repair import repair
 from ..whiteboard import Whiteboard
 from .profiler import date_share, strip_number
 
@@ -85,7 +86,10 @@ def run(ws: Workspace, board: Whiteboard, llm: LLM | None, profile: dict[str, An
             "sample_rows": ws.sample(config.SAMPLE_ROWS, "raw"),
             "operations": OPS,
         }, default=str)
-        plan = llm.json(AGENT, config.CLEANER, SYSTEM, prompt, SCHEMA)
+        plan = repair(llm.json(AGENT, config.CLEANER, SYSTEM, prompt, SCHEMA), SCHEMA)
+        plan["steps"] = [{**st, "why": st.get("why") or "Part of the cleaning plan."}
+                         for st in (plan.get("steps") or []) if st.get("op")]
+        plan["summary"] = plan.get("summary") or "Cleaning plan from the model."
     else:
         plan = heuristic_plan(ws.df("raw"), profile)
 

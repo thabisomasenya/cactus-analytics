@@ -8,7 +8,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from cactus import config, orchestrator
+from cactus import config, free_llm, orchestrator
 from cactus.engine import Workspace
 from cactus.llm import LLMError
 from cactus.whiteboard import Entry
@@ -35,19 +35,27 @@ def sidebar() -> None:
     with st.sidebar:
         st.header("🌵 Cactus Analytics")
         st.write("A team of agents that profile, clean, chart and answer questions about your data.")
+        free = free_llm.detect()
         if config.llm_enabled():
             st.success("Claude agents are on.")
             st.caption("  \n".join(f"{name}: {a.model} ({a.effort} effort)" for name, a in [
                 ("Profiler", config.PROFILER), ("Cleaner", config.CLEANER),
                 ("Visualiser", config.VISUALISER), ("Analyst", config.ANALYST)]))
+        elif free:
+            st.success(f"Free cloud model is on: {free.provider}.")
+            st.caption(f"Model: {free.model}" + (f"  \nAnalyst: {free.analyst_model}" if free.analyst_model != free.model else ""))
+            st.warning("Free tiers may keep and learn from what you send. Use sample or public data, not client data.")
         else:
-            st.info("Offline mode: no ANTHROPIC_API_KEY, so rule-based agents run instead. "
+            st.info("Offline mode: no API key, so rule-based agents run instead. "
                     "Everything works; questions are read by built-in rules (top N, trends, filters, comparisons, "
                     "shares), so unusual phrasings may not be understood.")
         s = st.session_state.get("session")
         if s and s.meter:
             m = s.meter
-            st.metric("Estimated Claude cost this session", f"${m.cost_usd:.4f}")
+            if getattr(s.llm, "kind", "") == "openai":
+                st.metric("Cost this session", "Free")
+            else:
+                st.metric("Estimated Claude cost this session", f"${m.cost_usd:.4f}")
             st.caption(f"{m.calls} calls · {m.input_tokens:,} in · {m.output_tokens:,} out · "
                        f"{m.cache_read_tokens:,} from cache")
             if m.by_agent:

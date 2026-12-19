@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from . import config
+from . import config, free_llm
 from .agents import cleaner, profiler, visualiser
 from .agents.analyst import Analyst
 from .engine import Workspace
@@ -24,7 +24,7 @@ AGENT = "Orchestrator"
 class Session:
     workspace: Workspace
     board: Whiteboard
-    llm: LLM | None
+    llm: Any
     profile: dict[str, Any] = field(default_factory=dict)
     cleaning: dict[str, Any] = field(default_factory=dict)
     charts: list[dict[str, Any]] = field(default_factory=list)
@@ -39,18 +39,31 @@ class Session:
         return self.llm is None
 
 
-def start(ws: Workspace, on_write: Callable[[Entry], None] | None = None, llm: LLM | None = None,
+def pick_llm():
+    """Claude if it is set up; otherwise a free cloud model if a free key is set; otherwise offline (None)."""
+    if config.llm_enabled():
+        return LLM()
+    free = free_llm.detect()
+    if free:
+        return free_llm.FreeLLM(free)
+    return None
+
+
+def start(ws: Workspace, on_write: Callable[[Entry], None] | None = None, llm: Any = None,
           offline: bool | None = None) -> Session:
-    if offline is None:
-        offline = not config.llm_enabled()
-    if llm is None and not offline:
-        llm = LLM()
-    return Session(ws, Whiteboard(on_write), None if offline else llm)
+    if offline:
+        return Session(ws, Whiteboard(on_write), None)
+    return Session(ws, Whiteboard(on_write), llm if llm is not None else pick_llm())
 
 
 def run_pipeline(s: Session, on_stage: Callable[[str], None] | None = None) -> Session:
     stage = on_stage or (lambda _: None)
-    mode = "offline mode (no API key, rule-based agents)" if s.offline else "Claude-powered agents"
+    if s.offline:
+        mode = "offline mode (no API key, rule-based agents)"
+    elif getattr(s.llm, "kind", "") == "openai":
+        mode = f"a free cloud model: {s.llm.label}"
+    else:
+        mode = "Claude-powered agents"
     s.board.write(AGENT, f"Started work on '{s.workspace.name}'",
                   "Each agent builds on the last: understand the data, clean it, chart it, then answer questions.",
                   detail=f"Running with {mode}.")
