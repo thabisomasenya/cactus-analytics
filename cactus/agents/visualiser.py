@@ -64,9 +64,10 @@ SYSTEM = (
     "chart say in one sentence what question it answers."
 )
 
-# Dark ink for emphasis, greys for everything else, a lime fill under trend lines. Up to three series get
+# Blue for emphasis, greys for everything else, a soft blue fill under trend lines. Up to three series get
 # clearly separated lightness steps; more fall back to a validated colour palette.
-INK, MID, LIGHT = "#1c1c1e", "#8e8e93", "#d1d1d6"
+TEXT = "#15161a"
+INK, MID, LIGHT = "#3b4ff0", "#8e9bff", "#d8dae3"  # blue for emphasis, soft blue, grey
 SERIES = [INK, MID, LIGHT]
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 FONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
@@ -139,14 +140,14 @@ def spec_to_sql(spec: dict[str, Any], columns: set[str]) -> str:
 
 def _layout(fig: go.Figure, title: str, xlab: str, ylab: str) -> go.Figure:
     fig.update_layout(
-        title={"text": f"<b>{title}</b>", "font": {"size": 16, "color": INK}, "x": 0.02, "y": 0.95},
-        font={"family": FONT, "color": INK, "size": 13},
+        title={"text": f"<b>{title}</b>", "font": {"size": 16, "color": TEXT}, "x": 0.02, "y": 0.95},
+        font={"family": FONT, "color": TEXT, "size": 13},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         margin={"l": 10, "r": 10, "t": 56, "b": 10},
         height=340,
         hovermode="closest",
-        hoverlabel={"bgcolor": INK, "font": {"color": "#ffffff", "family": FONT}, "bordercolor": INK},
+        hoverlabel={"bgcolor": TEXT, "font": {"color": "#ffffff", "family": FONT}, "bordercolor": TEXT},
         legend={"orientation": "h", "y": -0.18, "font": {"color": "#3a3a3c"}},
         bargap=0.3,
     )
@@ -184,7 +185,7 @@ def build_figure(spec: dict[str, Any], data: pd.DataFrame) -> go.Figure:
         elif chart == "line":
             fill = "tozeroy" if color is None else None
             fig.add_scatter(x=part[x], y=part["value"], mode="lines+markers", name=label, fill=fill,
-                            fillcolor="rgba(200,240,60,0.30)", line={"color": c, "width": 2.5, "shape": "spline",
+                            fillcolor="rgba(59,79,240,0.10)", line={"color": c, "width": 2.5, "shape": "spline",
                                                                        "smoothing": 0.6},
                             marker={"size": 8, "color": c, "line": {"color": "#ffffff", "width": 2}})
         elif chart == "histogram":
@@ -198,7 +199,7 @@ def build_figure(spec: dict[str, Any], data: pd.DataFrame) -> go.Figure:
             ylab = y
         elif chart == "box":
             fig.add_box(x=part[x] if y else None, y=part[y] if y else part[x], name=label,
-                        marker={"color": c}, line={"color": c}, fillcolor="rgba(200,240,60,0.25)")
+                        marker={"color": c}, line={"color": c}, fillcolor="rgba(59,79,240,0.12)")
             ylab = y or x
     fig.update_layout(showlegend=bool(color))
     return _layout(fig, spec["title"], x, ylab)
